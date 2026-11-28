@@ -304,9 +304,8 @@ function bars(rows, max){
   return rows.map(([k, n, href]) => `<div class="bar"><span title="${esc(k)}">${href ? `<a href="${href}">${esc(k)}</a>` : esc(k)}</span><i style="width:${Math.max(3, n / m * 100)}%"></i><span>${n}</span></div>`).join('');
 }
 const count = (arr, f) => { const o = {}; arr.forEach(x => { const k = f(x); if (k) o[k] = (o[k] || 0) + 1; }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
-// 날짜 필드가 "결함 패치(벤더) 보도 기준..."처럼 자유 서술로 시작해도 연도별 집계가 깨지지 않도록,
-// 맨 앞 4글자 대신 문자열 어디든 있는 첫 20xx년을 찾는다.
-const yearOf = (date) => (date.match(/20\d{2}/) || [date.slice(0, 4)])[0];
+// 자유 서술 날짜에 20xx가 없으면 명시적으로 연도 미상으로 묶는다.
+const yearOf = (date) => (date.match(/20\d{2}/) || ['연도 미상'])[0];
 
 function vHome(){
   const years = count(incidents, i => yearOf(i.date)).sort((a, b) => a[0].localeCompare(b[0]));

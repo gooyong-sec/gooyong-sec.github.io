@@ -819,3 +819,23 @@ D20261201-react2keys-50k-ldap-switcheroo-godfather-weight2shell|TA0006|T1557|후
 D20261201-easydns-aws-jagex-turnitin-alabama-rsa|TA0001|T1078.004|확인|easyDNS CEO 공식 침해 공지(11/27) 확인: 공격자가 내부 모니터링 시스템을 통해 easyDNS AWS 계정에 무단 로그인했으며, 유출된 일부 고객의 easyRoute53 BYOK AWS 키도 실제 무단 사용됨
 D20261201-easydns-aws-jagex-turnitin-alabama-rsa|TA0006|T1552|확인|easyDNS 공식 공지 확인: 고객이 easyRoute53 DNS 연동용으로 제어판에 위탁 저장해 둔 장기 AWS 액세스·시크릿 키(BYOK)가 DB 침해로 노출·탈취됨
 D20261201-easydns-aws-jagex-turnitin-alabama-rsa|TA0009|T1213|확인|easyDNS·Jagex·Turnitin 공식 발표 확인: easyDNS 고객 정보 및 솔트 없는 SHA-256 easyMail 해시, Jagex 플레이어 이메일·해시 비밀번호·인증 앱 토큰 정보, Turnitin(10/1~11/23) 일부 이용자 이름·이메일 유출
+D20261202-nhsec-hanwhalife-mangopay-fss-tf|TA0001|T1190|확인|엠피솔루션스(망고페이) 공식 공지 확인: 망고페이 1차 침입(11/16~17)에서 외부 공격자가 서버 취약점을 악용해 결제 내역 2,864건을 반출한 사실에 근거해 매핑(NH투자증권·한화생명은 외부 비인가 접근만 확인됐고 초기 침투 기법은 조사 중으로 본 기법 단정 제외)
+D20261202-nhsec-hanwhalife-mangopay-fss-tf|TA0003|T1098|확인|엠피솔루션스(망고페이) 공식 공지 확인: 2차 침입(11/27)에서 공격자가 '비밀번호 찾기' 기능의 결함을 악용해 관리자 계정 비밀번호를 변경하고 제휴사 계정 1개의 비밀번호와 권한까지 조작함
+D20261202-nhsec-hanwhalife-mangopay-fss-tf|TA0001|T1078|확인|엠피솔루션스(망고페이) 공식 공지 확인: 2차 침입 공격자가 비밀번호를 변경·탈취한 관리자 계정으로 관리 화면에 로그인해 193개 가맹점 고객 및 대표자 정보를 열람함
+D20261202-nhsec-hanwhalife-mangopay-fss-tf|TA0009|T1213|확인|NH투자증권·한화생명·엠피솔루션스 각 공식 발표 확인: NH투자증권 5,102명(임직원·협력사 5,042명·고객 60명), 한화생명 288명(고객 169명·설계사 119명), 망고페이 결제·청구 고객 1,429명 및 가맹점 대표자 517곳 정보 유출
+D20261202-goodoc-53k-kakaovx-minda-boram|TA0001|T1190|확인|굿닥 개보위 신고 및 데일리시큐 확인: 11/27 공격자가 굿닥 병원 예약관리 시스템의 API 인증 취약점을 악용해 비정상 접근을 수행함(카카오VX·보람상조리더스·민다는 세부 최초 침투 취약점 비공개로 본 기법 단정 제외)
+D20261202-goodoc-53k-kakaovx-minda-boram|TA0009|T1213|확인|굿닥·카카오VX·보람상조리더스·민다 공식 통지 확인: 굿닥 5만3,552명(병원 접수 내역·법정대리인 포함), 카카오VX 고객 주문·배송 정보, 보람상조리더스 사원 계좌번호, 민다 여행자·파트너 개인정보 유출
+D20261202-dongau-65k-enterin-7k-hanwhaconnect|TA0001|T1199|확인|한화커넥트 11/25 공식 공지 확인: 수탁사 더존비즈온의 APO 백업서버 침해사고를 경유해 고객사 한화커넥트의 백업 자료가 외부 반출 정황에 놓임(동아대·엔터인은 세부 최초 침투 경로 및 악성코드 유형 미공개로 초기접근·지속성 매핑 제외)
+D20261202-dongau-65k-enterin-7k-hanwhaconnect|TA0009|T1213|확인|동아대·엔터인 공식 공지 유출 확인 근거(동아대 전자책 시스템 6만5,895건·엔터인 데모 서버 7,006건 유출 확인; 함께 다룬 한화커넥트는 더존비즈온 백업 자료 암호화 반출 정황으로 추정 단계)
+D20261202-uefi-pxecute-usb2shell-docker-sandboxes|TA0005|T1542.001|후보|MITRE CVE API(CVE-2026-97631, CVSS 9.5) 및 Google·Anthropic 연구 확인: EDK II UEFI PXE 드라이버의 ICMP 버퍼 오버플로우 악용 시 OS 부팅 전(Ring 0) 펌웨어 코드 실행 및 Secure Boot 우회 가능(연구·패치 공개 단계로 야생 악용 미확인)
+D20261202-uefi-pxecute-usb2shell-docker-sandboxes|TA0001|T1200|후보|MITRE CVE API(CVE-2026-98232) 및 Drivesec 연구 확인: Linux 커널 6.5+ 환경에 악성 USB 저장장치를 물리 연결하는 것만으로 마운트·로그인 없이 커널 자동 스캔 경로 트리거 가능(연구 PoC 단계로 야생 악용 미확인)
+D20261202-uefi-pxecute-usb2shell-docker-sandboxes|TA0004|T1068|후보|MITRE CVE API(CVE-2026-98232) 및 Drivesec PoC 확인: Linux 커널 scsi_cdl_enable() 스택 누수 및 1바이트 OOB 쓰기 결함 악용으로 KASLR·NX 활성화 환경에서 비로그인 UID 0(root) 권한 획득 시연(후보)
+D20261202-uefi-pxecute-usb2shell-docker-sandboxes|TA0006|T1552|후보|MITRE CVE API(CVE-2026-136998) 및 Endor Labs 확인: Docker Sandboxes(0.43.0~0.54.x)에서 악성 서드파티 AI 키트 업데이트가 프록시 목적지 검증 누락을 악용해 13개 AI·GitHub 서비스 평문 API 키를 탈취 가능(후보)
+D20261202-cisa-aof-canada-nexcol-artex-counter|TA0042|T1588.002|확인|CISA 공식 경보(2026-11-30) 확인: 위협 행위자들이 ARTEX·Cairn·PentAGI·HexStrike·Cyber Strike AI 등 LLM 기반 자율형 공격 프레임워크(AOFs)를 확보·운용해 미국 연방·주정부 및 핵심 인프라 공격에 실전 투입함
+D20261202-cisa-aof-canada-nexcol-artex-counter|TA0001|T1190|확인|CISA 공식 경보 및 캐나다 정부 발표 확인: 자율형 AI 공격 도구를 활용한 인터넷 노출 웹 포털·취약점 고속 자동화 악용으로 미국 연방·주정부 다수 침해 발생(캐나다 NEXCOL의 AI 활용은 CIO실 추정)
+D20261202-cisa-aof-canada-nexcol-artex-counter|TA0009|T1213|확인|캐나다 외교부 장관 12/1 공식 발표 확인: 수출입 허가 시스템 NEXCOL 침해로 약 12만 5,000건의 문서·파일(약 4,600명의 개인·기관 관련)이 유출됨
+D20261202-whatsapp-ios-jfrog-5000-lures-pqc-rumor|TA0001|T1189|확인|WhatsApp 12/1 공식 보안 경고 확인: 공격자가 구버전 iOS 취약점을 노린 악성 웹사이트를 통해 클릭·다운로드 없이 방문만으로 아이폰 기기를 감염시키는 드라이브바이 공격을 야생 확산 중(본 저장소가 Enterprise 매트릭스 기준이므로 모바일 iOS 대상임에도 Enterprise T1189로 준용 매핑, Mobile ATT&CK T1456 해당)
+D20261202-whatsapp-ios-jfrog-5000-lures-pqc-rumor|TA0042|T1608.001|확인|JFrog 12/1 연구 확인: 공격자들이 Hugging Face Spaces 3,501개와 GitHub 저장소 1,559개에 가짜 게임 치트·윈도우 인포스틸러를 대량 업로드·호스팅하고 가짜 스타 약 34만 개로 신뢰를 조작함
+D20261202-whatsapp-ios-jfrog-5000-lures-pqc-rumor|TA0002|T1204.002|확인|JFrog 12/1 연구 확인: Roblox 등 인기 게임 치트·최적화 도구로 위장해 피해자가 악성 윈도우 설치 파일이나 설치 명령을 직접 실행하도록 유도함
+D20261202-whatsapp-ios-jfrog-5000-lures-pqc-rumor|TA0006|T1555.003|확인|JFrog 12/1 연구 확인: 유포된 윈도우 인포스틸러가 피해자 PC의 웹 브라우저 비밀번호 저장소에서 계정 비밀번호를 탈취함
+D20261202-whatsapp-ios-jfrog-5000-lures-pqc-rumor|TA0006|T1539|확인|JFrog 12/1 연구 확인: 유포된 윈도우 인포스틸러가 피해자 웹 브라우저의 활성 세션 쿠키와 게임 세션 토큰을 탈취함

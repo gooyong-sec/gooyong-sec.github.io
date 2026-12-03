@@ -139,7 +139,7 @@ abbr.g:hover::after,abbr.g:focus::after{content:attr(data-tip);position:absolute
 <li><strong>Perforce 보안 권고 및 CVE 최초 공개 2026-11-03(동반 결함 `CVE-2026-115732` 포함) Perforce Puppet Enterprise 보고서 역직렬화 원격 코드 실행 취약점(CVE-2026-115731) 실제 악용 확인 — CISA KEV 긴급 등재</strong><br>기업이 수백~수천 대의 서버 설정을 한곳에서 자동으로 관리할 때 쓰는 핵심 중앙 통제 프로그램 **'퍼핏 엔터프라이즈(Puppet Enterprise)'**에서, 조작된 상태 보고서 하나만 보내면 중앙 서버에서 마음대로 해킹 명령을 실행할 수 있는 치명적 결함(`CVE-2026-115731`)이 **실제 해킹 공격에 악용**되고 있는 것으로 확인돼 미국 사이버보안청(CISA)이 긴급 경보를 발령했습니다. 특히 새 서버를 등록할 때 인증서를 자동으로 발급해 주는 설정(자동 서명)이 허술하게 켜져 있는 곳은, 해커가 아이디나 비밀번호 없이도 밖에서 즉시 인증서를 받아내 중앙 관리 서버 전체를 장악할 수 있습니다.</li>
 <li><strong>Oracle 패치 공개 2026-10-20(2026년 10월 CPU) Oracle E-Business Suite 신규 SQL인젝션→RCE 결함, 패치 직후 정찰 스캐닝 포착(CVE-2026-101767)</strong><br>기업이 회계·인사 등에 널리 쓰는 Oracle E-Business Suite(EBS) 소프트웨어에서, 로그인 없이도 데이터베이스 명령을 끼워 넣어(SQL 인젝션) 결국 서버에서 임의 명령까지 실행할 수 있는 심각한 결함이 발견돼 10월 20일 패치가 나왔습니다. 아직 실제로 이 결함을 이용해 성공적으로 뚫린 사례는 확인되지 않았지만, 보안회사가 설치해 둔 '가짜 서버(디코이)'에서 공격자들이 패치 일주일 만에 이 결함을 겨냥해 찔러보는(정찰) 시도를 포착했습니다.</li>
 </ul></div></noscript>
-<script src="data-core.js?v=af32ac589b"></script>
+<script src="data-core.js?v=e15a1b231c"></script>
 <script>
 (function(){
 const DATA = window.SEC_DATA;
@@ -315,8 +315,8 @@ function bars(rows, max){
   return rows.map(([k, n, href]) => `<div class="bar"><span title="${esc(k)}">${href ? `<a href="${href}">${esc(k)}</a>` : esc(k)}</span><i style="width:${Math.max(3, n / m * 100)}%"></i><span>${n}</span></div>`).join('');
 }
 const count = (arr, f) => { const o = {}; arr.forEach(x => { const k = f(x); if (k) o[k] = (o[k] || 0) + 1; }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
-// 자유 서술 날짜에 20xx가 없으면 명시적으로 연도 미상으로 묶는다.
-const yearOf = (date) => (date.match(/20\d{2}/) || ['연도 미상'])[0];
+// YYYY-MM(-DD)를 먼저, 없으면 숫자에 붙지 않은 20xx를 연도로 쓴다(idxno=209798 같은 번호 오인 방지).
+const yearOf = (date) => (date.match(/(?<!\d)(20\d{2})-\d{2}/) || date.match(/(?<!\d)(20\d{2})(?!\d)/) || [, '연도 미상'])[1];
 
 function vHome(){
   const years = count(incidents, i => yearOf(i.date)).sort((a, b) => a[0].localeCompare(b[0]));

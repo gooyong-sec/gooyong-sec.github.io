@@ -80,6 +80,7 @@ const clsOf = Object.fromEntries(psv(read('분류.psv')).map(([id, ...c]) => [id
 for (const i of incidents) {
   i.cls = clsOf[i.id] || [];
   if (!i.date) warn(`${i.id}: 날짜 없음`);
+  else if (i.date.length > 40 || !/^\d{4}/.test(i.date)) warn(`${i.id}: 날짜 칸이 날짜 형식이 아님(40자 초과 또는 YYYY로 시작 안 함): ${i.date.slice(0, 40)}`);
   if (!i.easy) warn(`${i.id}: '**쉽게 말하면**:' 문단 없음 (초보용 요약)`);
   if (!i.todo) warn(`${i.id}: '**먼저 할 일(초보용)**:' 문단 없음`);
   if (!i.cls.length) warn(`${i.id}: 분류.psv에 없음`);

@@ -304,8 +304,8 @@ function bars(rows, max){
   return rows.map(([k, n, href]) => `<div class="bar"><span title="${esc(k)}">${href ? `<a href="${href}">${esc(k)}</a>` : esc(k)}</span><i style="width:${Math.max(3, n / m * 100)}%"></i><span>${n}</span></div>`).join('');
 }
 const count = (arr, f) => { const o = {}; arr.forEach(x => { const k = f(x); if (k) o[k] = (o[k] || 0) + 1; }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
-// 자유 서술 날짜에 20xx가 없으면 명시적으로 연도 미상으로 묶는다.
-const yearOf = (date) => (date.match(/20\d{2}/) || ['연도 미상'])[0];
+// YYYY-MM(-DD)를 먼저, 없으면 숫자에 붙지 않은 20xx를 연도로 쓴다(idxno=209798 같은 번호 오인 방지).
+const yearOf = (date) => (date.match(/(?<!\d)(20\d{2})-\d{2}/) || date.match(/(?<!\d)(20\d{2})(?!\d)/) || [, '연도 미상'])[1];
 
 function vHome(){
   const years = count(incidents, i => yearOf(i.date)).sort((a, b) => a[0].localeCompare(b[0]));

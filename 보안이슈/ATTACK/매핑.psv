@@ -839,3 +839,34 @@ D20261202-whatsapp-ios-jfrog-5000-lures-pqc-rumor|TA0042|T1608.001|확인|JFrog 
 D20261202-whatsapp-ios-jfrog-5000-lures-pqc-rumor|TA0002|T1204.002|확인|JFrog 12/1 연구 확인: Roblox 등 인기 게임 치트·최적화 도구로 위장해 피해자가 악성 윈도우 설치 파일이나 설치 명령을 직접 실행하도록 유도함
 D20261202-whatsapp-ios-jfrog-5000-lures-pqc-rumor|TA0006|T1555.003|확인|JFrog 12/1 연구 확인: 유포된 윈도우 인포스틸러가 피해자 PC의 웹 브라우저 비밀번호 저장소에서 계정 비밀번호를 탈취함
 D20261202-whatsapp-ios-jfrog-5000-lures-pqc-rumor|TA0006|T1539|확인|JFrog 12/1 연구 확인: 유포된 윈도우 인포스틸러가 피해자 웹 브라우저의 활성 세션 쿠키와 게임 세션 토큰을 탈취함
+D20261203-opsnow-cloud-serveone-sso-metam-samsungfire|TA0001|T1078|확인|옵스나우 공식 공지 및 데일리시큐(209911) 확인: 11/25 외부 공격자가 관리자 권한을 가장해 멀티 클라우드 관리 플랫폼 내부 시스템에 무단 접근했으며 회사가 침해된 관리자 계정·권한을 정리함(서브원 세부 최초 침투 경로는 미공개로 T1190 미매핑)
+D20261203-opsnow-cloud-serveone-sso-metam-samsungfire|TA0009|T1213|확인|옵스나우·서브원·삼성화재 공식 공지 확인: 옵스나우 고객정보(이름·이메일·회사명) 및 AWS·Azure·GCP 연동 정보, 서브원 임직원·고객사·협력사 정보 및 암호화 SSO 계정 정보, 메타엠 경유 삼성화재 고객 휴대전화번호 18건 유출
+D20261203-opsnow-cloud-serveone-sso-metam-samsungfire|TA0001|T1199|확인|삼성화재 12/2 발표 및 데일리시큐(209912) 확인: 고객상담 위탁업체 메타엠 침해를 경유해 당초 미유출 통보를 받았던 삼성화재 고객 18명의 휴대전화번호 유출이 메타엠 후속 자체 포렌식에서 3주 만에 확인됨
+D20261203-opsnow-cloud-serveone-sso-metam-samsungfire|TA0006|T1552|후보|옵스나우 공식 공지 확인: AWS·Azure·GCP 클라우드 연동에 필요한 일부 정보가 유출됐으나 실제 API 키·접근 토큰 포함 여부는 미공개이므로 인증정보 포함 확인 시 적용되는 후보로 분류
+D20261203-torder-ncdinos-accesskey-ci-di|TA0001|T1078|확인|엔씨다이노스 12/2 공식 공지 및 데일리시큐(209915) 확인: 외부 공격자가 유출된 구단 홈페이지 서비스 접속 키(Access Key)를 이용해 시스템에 비인가 접근함(티오더 세부 최초 침투 경로는 미공개로 T1190 미매핑)
+D20261203-torder-ncdinos-accesskey-ci-di|TA0009|T1213|확인|티오더·엔씨다이노스 12/2 공식 공지 확인: 티오더 가맹점 계정·계약·계좌번호 및 매장 방문 고객 휴대전화번호·방문기록과 NC 다이노스 회원·만 14세 미만 법정대리인 본인확인 고유 식별값(CI·DI) 유출
+D20261203-amanda-7m-uphone-goodoc-93k|TA0001|T1190|확인|아만다(링크허브) 12/1 공식 공지 및 데일리시큐(209899) 확인: 11/25~29 외부 공격자가 관리자 기능의 보안 취약점을 악용해 회원 데이터베이스에 불법 접근함(민병철유폰 세부 최초 침투 취약점은 미공개)
+D20261203-amanda-7m-uphone-goodoc-93k|TA0009|T1213|확인|아만다·민병철유폰 공식 공지 확인: 아만다 회원·탈퇴자·가입 대기자의 사생활·익명 게시판 작성자 식별 정보·비밀 타임라인·위치 기록 및 민병철유폰 수강 회원·2020~2023년 비회원 무료체험자 정보 유출
+D20261203-amanda-7m-uphone-goodoc-93k|TA0006|T1528|추정|아만다(링크허브) 12/1 공식 공지 확인: 유출 항목에 회원 로그인 인증값이 포함돼 회사가 전 회원 로그인 인증값을 일괄 교체했으나 인증값의 구체 형식(앱 액세스 토큰 vs 세션 쿠키)이 미공개이므로 T1528 추정으로 분류
+D20261203-hpe-cop-10-django4shell-hfs-kev|TA0001|T1078.001|후보|MITRE CVE API(CVE-2026-137285·137286, CVSS 10.0) 및 HPE 권고(HPESBNW05189) 확인: COP 2.5.8.12 이하의 하드코딩 자격 증명으로 비인증 원격 SSH 로그인 및 장비 완전 장악 가능(패치 공개 단계로 야생 악용 미확인)
+D20261203-hpe-cop-10-django4shell-hfs-kev|TA0001|T1190|후보|MITRE CVE API(CVE-2026-124827, CVSS 8.8) 및 Django 12/2 보안 릴리스 확인: GeoDjango RasterField가 노출된 웹 폼·Admin·API에 조작된 래스터 정의를 전송해 서버 측 임의 파일 쓰기 유발 가능(패치 공개 단계로 야생 악용 미확인)
+D20261203-hpe-cop-10-django4shell-hfs-kev|TA0002|T1059|후보|Django 12/2 공식 보안 릴리스 확인: GDAL 드라이버에 따라 공격자 지정 경로에 임의 파일을 기록해 웹셸·파이썬 초기화 스크립트 실행 등 원격 코드 실행(RCE)으로 이어질 수 있음(후보)
+D20261203-android-dec-rce-tzrat-msstore-2fa|TA0002|T1203|후보|Android 17 QPR2 공식 보안 공지 및 MITRE CVE API 확인: MPEG-2 비디오 디코더(CVE-2026-59024, CVSS 9.8)·IMS(CVE-2026-59039, CVSS 8.1)·인접 네트워크(CVE-2026-49928, CVSS 8.8) 3건 결함으로 사용자 상호작용 없는 코드 실행 가능(야생 악용 미확인, Enterprise T1203 준용)
+D20261203-android-dec-rce-tzrat-msstore-2fa|TA0005|T1036.005|확인|ESET(TZRat) 및 Palo Alto Networks Unit 42(MS 스토어) 연구 확인: TZRat이 Chrome 브라우저로 위장하고(Enterprise T1036.005 준용, Mobile ATT&CK T1655.001 해당), MS 스토어 악성 앱 4종이 정상 2FA 인증 앱·AI 이미지 화질 개선 도구(Ascalora) 및 후속 백도어(Boostnote·GitHub Desktop)로 위장함
+D20261203-android-dec-rce-tzrat-msstore-2fa|TA0009|T1113|확인|ESET 연구 확인: TZRat이 접근성 권한으로 무선 디버깅·자체 ADB 페어링 후 scrcpy를 실행해 녹화 경고 없이 피해자 스마트폰 화면을 실시간 생중계함(Enterprise T1113 준용, Mobile ATT&CK T1513 해당)
+D20261203-android-dec-rce-tzrat-msstore-2fa|TA0006|T1056.001|확인|ESET 연구 확인: TZRat이 접근성 권한을 악용해 키 입력과 잠금화면 PIN·패턴 및 다국어 계정 자격 증명을 수집함(Enterprise T1056.001 준용, Mobile ATT&CK T1417.001 해당)
+D20261203-android-dec-rce-tzrat-msstore-2fa|TA0011|T1102.001|확인|Palo Alto Networks Unit 42 연구 확인: MS 스토어 2FA 앱 등 악성 앱 4종이 텔레그램 채널을 Dead Drop Resolver로 이용해 살아 있는 C2 서버 주소를 동적으로 수신함
+D20261203-android-dec-rce-tzrat-msstore-2fa|TA0112|T1685|확인|Palo Alto Networks Unit 42 연구 확인: MS 스토어 악성 앱이 Windows Defender만 있는 PC에서 UAC 권한을 얻어 C 드라이브 전체를 백신 검사 대상에서 제외함
+D20261203-android-dec-rce-tzrat-msstore-2fa|TA0002|T1059.001|확인|Palo Alto Networks Unit 42 연구 확인: MS 스토어 악성 앱이 PowerShell 스크립트를 실행해 후속 백도어 페이로드를 내려받아 실행함
+D20261203-android-dec-rce-tzrat-msstore-2fa|TA0003|T1053.005|확인|Palo Alto Networks Unit 42 연구 확인: 최종 단계 백도어가 Windows 예약 작업(Scheduled Task)을 등록해 재부팅 후 지속성을 유지함
+D20261203-android-dec-rce-tzrat-msstore-2fa|TA0003|T1547.001|확인|Palo Alto Networks Unit 42 연구 확인: 최종 단계 백도어가 Windows 레지스트리 자동 실행 키를 이용해 PC 부팅 시 재실행되도록 지속성을 확보함
+D20261203-ms-cyberstrikeai-isp-cisa-nsa-pqc|TA0042|T1588.002|확인|Microsoft Threat Intelligence 12/2 보고서 확인: 공격자가 C2 인프라에 AI 침투 테스트 프레임워크 CyberStrikeAI 콘솔을 배포·운용해 ISP 및 7건의 추가 침해를 가속함
+D20261203-ms-cyberstrikeai-isp-cisa-nsa-pqc|TA0001|T1190|확인|Microsoft Threat Intelligence 12/2 보고서 확인: 공격자가 ISP의 인터넷 노출 맞춤형 PHP 웹 애플리케이션을 통해 Linux 서버에 침투함
+D20261203-ms-cyberstrikeai-isp-cisa-nsa-pqc|TA0007|T1082|확인|Microsoft Threat Intelligence 12/2 보고서 확인: 침투 직후 호스트 식별 등 시스템 정보 탐색 명령을 고속·반복 수행함
+D20261203-ms-cyberstrikeai-isp-cisa-nsa-pqc|TA0006|T1552|확인|Microsoft Threat Intelligence 12/2 보고서 확인: 최초 명령 후 7분 내에 초기 Linux 서버에서 데이터베이스 접속 인증 자료를 회수함
+D20261203-ms-cyberstrikeai-isp-cisa-nsa-pqc|TA0009|T1213|확인|Microsoft Threat Intelligence 12/2 보고서 확인: 확보한 DB 접속 자료로 7분 만에 SQL 쿼리를 실행해 가입자 이름·주소·전화번호·장비 식별자를 추출함
+D20261203-ms-cyberstrikeai-isp-cisa-nsa-pqc|TA0003|T1505.003|확인|Microsoft Threat Intelligence 12/2 보고서 확인: 최초 활동 13분 만에 인접 피어 서버 3대에 PHP 웹셸을 업로드해 지속성을 확보함
+D20261203-ms-cyberstrikeai-isp-cisa-nsa-pqc|TA0011|T1090|확인|Microsoft Threat Intelligence 12/2 보고서 확인: 직접 외부 아웃바운드 통신이 차단되자 13분 내에 내부 릴레이(프록시) 경로를 구축해 통신을 우회함
+D20261203-foxconn-accenture-ransomware-kyiv-dtek|TA0001|T1190|추정|폭스콘 12/2 공식 확인(The Record): 침해된 서버를 격리하고 관련 보안 취약점을 패치했다고 밝혔으나 해당 취약점이 인터넷 공개 대외 애플리케이션의 최초 침투 경로였는지는 미공개이므로 T1190 추정으로 분류(액센츄어·DTEK 세부 최초 침투 경로 미공개)
+D20261203-foxconn-accenture-ransomware-kyiv-dtek|TA0040|T1657|추정|폭스콘·액센츄어 공식 침해 확인 및 WhiteArmor(1,500만 달러 요구 주장)·INC Ransom(35GB 갈취 주장) 유출 사이트 등재 정황상 금전 갈취 목적 작전으로 추정됨(호스트 암호화 미발생으로 T1486 미매핑)
+D20261203-foxconn-accenture-ransomware-kyiv-dtek|TA0040|T1491.002|확인|DTEK 12/2 공식 확인 및 우크라이나 국가 허위정보대응센터 발표(The Record): 친러 해커 조직 Matryoshka 424가 키이우 전력망(DTEK) 대외 웹사이트 첫 화면을 선전 이미지와 텔레그램 링크로 변조함

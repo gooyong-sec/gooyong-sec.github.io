@@ -233,13 +233,11 @@ pre {
   --codeBg: #0f1620;
 }
 
-// 인라인 코드: 본문 글자 크기와 균형, 줄바꿈 시 배경이 끊겨 보이지 않게
+// 인라인 코드: 본문 글자 크기와 균형
 article :not(pre) > code {
   font-size: 0.86em;
   padding: 0.08rem 0.3rem;
   border-radius: 4px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 // 표: 헤더 구분, 줄무늬, 좁은 열이 한 글자씩 끊기지 않도록 최소폭
@@ -320,6 +318,13 @@ li.section-li {
     a.cve-poc-link {
       margin-top: -0.7rem !important;
     }
+  }
+}
+
+// 태블릿(800~1200px): 본문 열이 내용 폭만큼 늘어나 오른쪽이 잘리던 문제 방지
+@media (min-width: 800px) and (max-width: 1200px) {
+  .page > #quartz-body {
+    grid-template-columns: 320px minmax(0, 1fr) !important;
   }
 }
 

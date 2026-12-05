@@ -203,3 +203,216 @@ pre > code > [data-line]::before {
     display: none;
   }
 }
+
+// ---------------------------------------------------------------------------
+// 디자인 정리: 코드 블록 · 표 · 글 목록 · 사이드바 · 모바일 가로 넘침
+// ---------------------------------------------------------------------------
+
+// 코드 블록: 본문과 구분되는 배경·여백, 읽기 쉬운 줄간격
+pre {
+  background-color: var(--codeBg);
+  border-color: var(--lightgray);
+  border-radius: 8px;
+
+  & > code {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    padding: 0.75rem 0;
+
+    & > [data-line] {
+      padding-inline: 0.75rem;
+    }
+  }
+}
+
+:root {
+  --codeBg: #f3f4f6;
+}
+
+:root[saved-theme="dark"] {
+  --codeBg: #0f1620;
+}
+
+// 인라인 코드: 본문 글자 크기와 균형
+article :not(pre) > code {
+  font-size: 0.86em;
+  padding: 0.08rem 0.3rem;
+  border-radius: 4px;
+}
+
+// 표: 헤더 구분, 줄무늬, 좁은 열이 한 글자씩 끊기지 않도록 최소폭
+.table-container {
+  margin-block: 1.25rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+
+  & > table {
+    margin: 0;
+    width: 100%;
+    font-size: 0.95rem;
+
+    th,
+    td {
+      min-width: 6rem;
+      padding: 0.55rem 0.8rem;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--codeBg);
+      color: var(--dark);
+      border-bottom: 1px solid var(--gray);
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: color-mix(in srgb, var(--lightgray) 35%, transparent);
+    }
+  }
+}
+
+// 폴더·태그 목록: 태그를 세로로 쌓지 않고 가로로 감싸 항목 높이를 줄임
+li.section-li {
+  margin-bottom: 0;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--lightgray);
+
+  & > .section {
+    grid-template-columns: 7.5em minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+
+    & .meta {
+      font-size: 0.9rem;
+      color: var(--gray);
+      white-space: nowrap;
+    }
+
+    & > .desc > h3 {
+      line-height: 1.4;
+    }
+
+    & > .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.3rem;
+      align-self: start;
+
+      & > li {
+        margin: 0;
+      }
+    }
+  }
+}
+
+// 왼쪽 사이드바 바로가기 링크 사이 과한 간격 정리 (데스크톱)
+@media (min-width: 801px) {
+  .sidebar.left {
+    a.security-issues-link,
+    a.cve-poc-link {
+      margin-block: 0 !important;
+    }
+
+    // 사이드바 flex gap(1.2rem) 때문에 두 링크가 따로 떨어져 보이던 것을 한 묶음으로
+    a.cve-poc-link {
+      margin-top: -0.7rem !important;
+    }
+  }
+}
+
+// 태블릿(800~1200px): 본문 열이 내용 폭만큼 늘어나 오른쪽이 잘리던 문제 방지
+@media (min-width: 800px) and (max-width: 1200px) {
+  .page > #quartz-body {
+    grid-template-columns: 320px minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 800px) {
+  // 그리드 열이 내용 폭만큼 늘어나 화면보다 넓어지던 문제(가로 스크롤) 방지
+  .page > #quartz-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  // 모바일 탐색기 오버레이: 사이드바 패딩만큼 오른쪽으로 밀려 페이지 폭을 넘던 문제
+  .explorer .explorer-content {
+    position: fixed;
+    padding-inline: 0.75rem;
+  }
+
+  pre > code {
+    font-size: 0.8rem;
+  }
+
+  .table-container > table {
+    font-size: 0.88rem;
+
+    th,
+    td {
+      padding: 0.45rem 0.6rem;
+    }
+  }
+
+  li.section-li > .section {
+    grid-template-columns: 1fr;
+    row-gap: 0.15rem;
+
+    // 원래 테마처럼 모바일 목록에서는 태그 숨김 (위의 display:flex 가 덮어쓰지 않게)
+    & > .tags {
+      display: none;
+    }
+  }
+}
+
+// 좁은 2단 레이아웃(본문 폭이 좁은 태블릿·가로 모드 휴대폰): 태그 열이 제목을
+// 압박하고 태그가 단어 중간에서 끊기므로, 모바일처럼 태그를 숨기고 제목에 폭을 줌
+@media (min-width: 801px) and (max-width: 1000px) {
+  li.section-li > .section {
+    grid-template-columns: 7.5em minmax(0, 1fr);
+
+    & > .tags {
+      display: none;
+    }
+  }
+}
+
+// 가로 모드 휴대폰·낮은 창(높이 600px 이하, 2단 레이아웃): 사이드바가 화면 높이에
+// 고정(sticky, 100vh)되어 탐색기 목록이 보이지 않던 문제 — 고정을 풀고 위 여백 축소
+@media (min-width: 801px) and (max-height: 600px) {
+  .page > #quartz-body {
+    & .sidebar {
+      position: static;
+      height: auto;
+      padding-top: 1.5rem;
+    }
+
+    & .page-header {
+      margin-top: 1.5rem;
+    }
+  }
+}
+
+// 터치 기기: 아이콘 버튼·브레드크럼 터치 영역을 24px 이상으로
+@media (pointer: coarse) {
+  .darkmode,
+  .readermode {
+    width: 32px;
+
+    & svg {
+      left: 6px;
+    }
+  }
+
+  .breadcrumb-element a {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+
+  button.desktop-explorer {
+    min-height: 32px;
+  }
+
+  details.toc summary {
+    padding-block: 0.3rem;
+  }
+}

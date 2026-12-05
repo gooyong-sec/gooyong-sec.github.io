@@ -891,3 +891,21 @@ D20261204-osaic-3330k-raksul-5110k-bred-bank|TA0009|T1213|확인|Osaic Wealth·R
 D20261204-iran-water-energy-rotterdam-uk-ransom-ban|TA0001|T1133|확인|Palo Alto Networks Unit 42 보고서(THN 12/3) 확인: 이란 연계 조직 TGR-STA-1128이 미국·영국 수자원·에너지 시설의 인터넷 노출 PLC·HMI 원격 제어 인터페이스를 표적으로 침투함
 D20261204-iran-water-energy-rotterdam-uk-ransom-ban|TA0040|T1565|확인|Unit 42 보고서 확인: 공격자가 상용 엔지니어링 소프트웨어를 악용해 산업 제어·안전 로직을 변조하고 운영자 경보·감시 화면을 교란함
 D20261204-iran-water-energy-rotterdam-uk-ransom-ban|TA0009|T1213|추정|로테르담 항만공사 성명(The Record 12/3) 확인: 사이버 공격으로 항만공사 직원의 이름·직책·전화번호·이메일이 탈취된 것으로 판단해 조사 중(조사 진행 중으로 추정 분류, 최초 침투 경로 미공개)
+D20261205-hyosungfms-nhsec-samsungsec-welcomepay-e9pay|TA0001|T1078|추정|효성에프엠에스 12/4 공지·데일리시큐 209967 확인: 외부 연동 프로그램의 접근 관련 정보가 외부에 노출돼 회사 시스템 비정상 접근에 악용됨(노출된 접근정보의 구체 형태가 계정인지 API 키 등인지 미공개로 추정)
+D20261205-hyosungfms-nhsec-samsungsec-welcomepay-e9pay|TA0009|T1213|확인|효성에프엠에스·NH투자증권(+2,859명)·삼성증권(+1,727명)·웰컴페이먼츠(35명 마스킹 카드번호)·이나인페이(258명 407건, 주민번호·계좌 포함) 각 공식 공지 확인: 고객 DB 및 업무 저장소에서 개인·금융정보 유출 확인
+D20261205-freetelecom-57k-jeolserobot-11m|TA0001|T1190|확인|절세로봇 12/4 공지·데일리시큐 209969 확인: 2025년 12월경 외부 공격자가 운영 서버의 소프트웨어 취약점을 악용해 침입함(프리텔레콤 최초 침투 경로는 미공개)
+D20261205-freetelecom-57k-jeolserobot-11m|TA0006|T1552|후보|절세로봇 12/4 공지 확인: 침해 서버에 데이터베이스 접속정보와 암호화 키가 보관돼 있었으나 접속기록 부재로 실제 탈취 여부는 미확정(후보)
+D20261205-freetelecom-57k-jeolserobot-11m|TA0009|T1213|확인|프리텔레콤 공식 공지·데일리시큐 209971 확인: 업무시스템 경유 DB 비인가 접근으로 고객 5만 7,731명의 14개 항목이 조회·반출됨(절세로봇은 접속기록 부재로 유출 가능성 단계)
+D20261205-trost-cashwalk-greatbooks|TA0006|T1110|확인|캐시워크 12/3 공지·데일리시큐 209966 확인: 외부 공격자가 관리자 계정을 대상으로 무차별 로그인(Brute Force) 공격을 수행해 관리자 페이지 접근에 성공함
+D20261205-trost-cashwalk-greatbooks|TA0001|T1078|확인|캐시워크 12/3 공지 확인: 무차별 로그인으로 탈취한 관리자 계정으로 관리자 페이지에 접속해 회원 검색 기능을 악용함
+D20261205-trost-cashwalk-greatbooks|TA0006|T1528|확인|캐시워크·트로스트 공식 공지 확인: 캐시워크 피해 회원 17명 중 16명의 로그인 인증 토큰 및 트로스트 회원의 로그인·인증 토큰이 외부로 유출돼 양사가 무효화함
+D20261205-trost-cashwalk-greatbooks|TA0009|T1213|확인|트로스트(정신과 진료·상담사 메모·감정일기·EAP·탈퇴자·상담사 주민번호)·캐시워크(17명)·그레이트북스(8개 항목) 공식 공지 확인: 내부 DB·저장소에서 개인·민감정보가 조회·반출됨
+D20261205-cisa-kev-apim-pingidm-zimbra|TA0001|T1190|확인|CISA KEV(2026.12.04)·MSRC·MITRE CVE API 확인: Microsoft Azure APIM Classic 무인증 인가 결함(CVE-2026-139934) 및 Ping Identity PingIDM 인증 사용자 결함(CVE-2026-80325·80326)의 야생 악용이 확인돼 3일 시한(12/7)으로 동시 등재됨
+D20261205-cisa-kev-apim-pingidm-zimbra|TA0004|T1068|확인|CISA KEV·MITRE CVE API 확인: PingIDM(CVE-2026-80326)에서 저권한 인증 사용자가 관리 객체 복사를 통해 필드 수준 접근통제를 우회해 권한을 상승시킴(Azure APIM은 무인증 초기 침투로 T1190에 포함)
+D20261205-cisa-kev-apim-pingidm-zimbra|TA0002|T1059|확인|CISA KEV·MITRE CVE API 확인: PingIDM(CVE-2026-80325) 정책 객체 검증 권한 결함을 악용해 IDM 서버에서 임의 스크립트를 실행함
+D20261205-cisa-kev-apim-pingidm-zimbra|TA0003|T1098.002|후보|MITRE CVE API·Rapid7 확인: Zimbra 미패치 결함(CVE-2026-137843)에서 레거시 GrantPermissionRequest 경로로 공격자 계정에 loginAs 메일함 위임 권한을 부여하면 비밀번호 재설정 후에도 지속 접근 가능(야생 악용 미확인, 후보)
+D20261205-doordash-aba-artex-7596-alibaba-pi|TA0042|T1588.002|추정|Validin 스캔 분석(THN 12/4) 확인: 자율 침투 AI 프레임워크 ARTEX가 GitHub 비공개 전환·삭제(10/8) 이후에도 포크·파생본으로 확산돼 7,596개 신규 콘솔(누적 8,427개+, 연구원·위협 행위자 혼재 가능)이 관측됨(공격자 채택 비중 미분리로 추정)
+D20261205-doordash-aba-artex-7596-alibaba-pi|TA0009|T1213|확인|DoorDash 공식 성명(The Record 12/4) 확인: 외부 공격자가 AI 도구를 악용해 시스템에 침입한 뒤 고객 성명·연락처·주소와 직원 배송·보너스 정보를 반출함(최초 침투 경로 미공개)
+D20261205-shadowcloud-80k-eagerbee-hivemind|TA0011|T1102.002|확인|Kaspersky·Apiiro 연구(THN 12/4) 확인: Operation ShadowCloud(GitDoor·GraphDoor)가 공개 GitHub 저장소를 양방향 C2 채널로 악용해 2년간 8만 409개 스파이 명령을 주고받음
+D20261205-shadowcloud-80k-eagerbee-hivemind|TA0011|T1105|확인|Kaspersky GReAT 연구(THN·The Record 12/4) 확인: 러시아·벨라루스 표적 EAGERBEE 백도어 캠페인이 메모리 상주 모듈형 플러그인 HiveMind(50개+ 명령) 등 추가 도구를 배포해 원격 제어·확산에 사용함
+D20261205-shadowcloud-80k-eagerbee-hivemind|TA0010|T1567|확인|Kaspersky·Apiiro 연구 확인: Operation ShadowCloud가 23개국 정부·외교·국방 기관 및 메신저 앱에서 수집한 데이터를 GitHub 등 정상 웹 서비스를 통해 외부로 반출함

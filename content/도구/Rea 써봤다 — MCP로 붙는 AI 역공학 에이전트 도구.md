@@ -123,7 +123,7 @@ registrations[6]:
     config_path: "C:\\Users\\yong\\.gemini\\config\\mcp_config.json"
     command: []
 ```
-- `--dry-run`이고 `--client`도 지정하지 않았으므로 실제 설정 파일은 전혀 건드리지 않으면서(`plannedActions: []`), 현재 시스템에 설치된 agentic CLI(여기선 `antigravity`/`agy`)의 설정 파일 경로(`C:\Users\yong\.gemini\config\mcp_config.json`)를 정확히 탐지해 보여주었습니다.
+- `--dry-run`이고 `--client`도 지정하지 않았으므로 실제 설정 파일은 전혀 건드리지 않으면서(`plannedActions: []`), 현재 시스템에 설치된 agentic CLI(여기선 `antigravity`/`agy`)의 설정 파일 경로(`%USERPROFILE%\.gemini\config\mcp_config.json`)를 정확히 탐지해 보여주었습니다.
 
 ---
 
@@ -158,7 +158,7 @@ module.exports = { checkLicense };
 ```bash
 npx --yes rea-agents analyze-javascript-application "/tmp/rea-test-app"
 ```
-*(Git Bash 환경이라 `/tmp`는 실제로 `C:\Users\yong\AppData\Local\Temp`로 매핑됩니다.)*
+*(Git Bash 환경이라 `/tmp`는 실제로 `%LOCALAPPDATA%\Temp`로 매핑됩니다.)*
 
 실행하면 **`파싱(parse_javascript_source) → 애플리케이션 그래프 구성 → 시맨틱 그래프 구성(build_javascript_semantic_graph) → 봉인(sealing) → 해싱(hashing)`** 단계가 순서대로 찍히며 완료됩니다.
 

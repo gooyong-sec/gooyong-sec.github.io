@@ -909,3 +909,31 @@ D20261205-doordash-aba-artex-7596-alibaba-pi|TA0009|T1213|확인|DoorDash 공식
 D20261205-shadowcloud-80k-eagerbee-hivemind|TA0011|T1102.002|확인|Kaspersky·Apiiro 연구(THN 12/4) 확인: Operation ShadowCloud(GitDoor·GraphDoor)가 공개 GitHub 저장소를 양방향 C2 채널로 악용해 2년간 8만 409개 스파이 명령을 주고받음
 D20261205-shadowcloud-80k-eagerbee-hivemind|TA0011|T1105|확인|Kaspersky GReAT 연구(THN·The Record 12/4) 확인: 러시아·벨라루스 표적 EAGERBEE 백도어 캠페인이 메모리 상주 모듈형 플러그인 HiveMind(50개+ 명령) 등 추가 도구를 배포해 원격 제어·확산에 사용함
 D20261205-shadowcloud-80k-eagerbee-hivemind|TA0010|T1567|확인|Kaspersky·Apiiro 연구 확인: Operation ShadowCloud가 23개국 정부·외교·국방 기관 및 메신저 앱에서 수집한 데이터를 GitHub 등 정상 웹 서비스를 통해 외부로 반출함
+D20261206-kdb-simonglobal-spectra-nate|TA0001|T1190|확인|사이먼글로벌보험중개 12/3 사과문·데일리시큐 209980 확인: 2025년 외부 공격자가 단체상해보험 앱의 인증절차 취약점을 악용해 비인가 접근함(2026년 11월 말 인지)
+D20261206-kdb-simonglobal-spectra-nate|TA0001|T1199|확인|네이트커뮤니케이션즈 12/4 발표·데일리시큐 209972 확인: 상담 솔루션 위탁사 스펙트라의 구독형 운영 서버 침해를 경유해 네이트 고객센터 이메일 상담 시스템에 무단 접근함
+D20261206-kdb-simonglobal-spectra-nate|TA0009|T1213|추정|사이먼글로벌보험중개·네이트 발표 확인: 사이먼글로벌은 주민등록번호·질병 진단명 등 20여 개 항목 유출 또는 유출 가능성(엑셀 내려받기 경로 차단), 네이트는 고객 이메일 무단 조회·추출 정황 확인(실제 외부 반출 규모 조사 중으로 추정)
+D20261206-11st-aurora-woongjin|TA0001|T1190|확인|다날엔터테인먼트 오로라 공지·데일리시큐 209979 확인: 11/29 외부 공격자가 회원 로그인 처리 과정의 보안 취약점을 악용해 회원 정보에 비인가 접근함
+D20261206-11st-aurora-woongjin|TA0009|T1213|확인|11번가(7,485명)·다날엔터 오로라(2,625명 주민번호·계좌번호 등 11개 항목)·웅진씽크빅(API 새벽 조회로 보호자·자녀 신원 및 진단평가 응시 이력) 공식 발표 확인: 내부 DB·저장소 데이터가 조회·유출됨
+D20261206-veeam-openemr-10-exploited|TA0001|T1190|확인|캐나다 사이버보안센터·EU KEV(11/23)·VulnCheck·MITRE CVE API 확인: 인터넷 노출 Veeam VSPC 2건(CVE-2026-58072·58073)과 OpenEMR 8건(CVE-2026-24849·124469·124450 등)이 야생에서 활발히 악용됨
+D20261206-veeam-openemr-10-exploited|TA0006|T1552|확인|VulnCheck 허니팟(11/9~, 1,000건+ 공격) 확인: OpenEMR 공격 캠페인에서 취약점을 악용해 서버 내 데이터베이스 자격 증명을 탈취함
+D20261206-veeam-openemr-10-exploited|TA0002|T1059.004|확인|VulnCheck·MITRE CVE API 확인: OpenEMR 백업 기능 명령 인젝션(CVE-2026-32238) 및 자체 페이로드 서버에서 내려받은 셸 스크립트 실행이 관측됨
+D20261206-veeam-openemr-10-exploited|TA0011|T1105|확인|VulnCheck 확인: OpenEMR 공격자가 자체 페이로드 전달 인프라에서 셸 스크립트와 다중 아키텍처 임플란트를 표적 서버로 내려받아 배치함
+D20261206-veeam-openemr-10-exploited|TA0003|T1505.003|확인|VulnCheck 확인: OpenEMR 공격자가 DB 자격 증명 탈취부터 웹셸 배포·디스크 검증까지 4분 미만 만에 완료해 임의 파일 읽기·쓰기 지속성을 확보함
+D20261206-veeam-openemr-10-exploited|TA0003|T1098.004|추정|VulnCheck 확인: OpenEMR 공격자가 다층 지속성과 함께 SSH 백도어를 설치했고 연구진이 SSH 키 점검을 권고했으나 authorized_keys 직접 삽입 여부는 미명시로 추정
+D20261206-openai-anthropic-crypto-fbi-ai-psa|TA0042|T1588.002|확인|FBI IC3 PSA(12/5)·CISA 공식 경보 확인: 공격자들이 공개·포크된 에이전틱 AI 침투 프레임워크(ARTEX·Cairn·PentAGI·HexStrike·CyberStrikeAI)를 확보해 정부·법집행·핵심인프라 공격에 실전 투입함
+D20261206-openai-anthropic-crypto-fbi-ai-psa|TA0006|T1110.003|확인|FBI PSA 행위 지표·Microsoft(Storm-0940) 확인: 자율 AI 침투 도구가 로그인 엔드포인트 대상 고속 비밀번호 분사 및 2,250개 이상 클라우드 테넌트 로그인 시도를 수행함
+D20261206-openai-anthropic-crypto-fbi-ai-psa|TA0001|T1078.004|확인|Microsoft·FBI PSA 인용 확인: Storm-0940이 ConnectWise 애플리케이션 신원(클라우드 계정·서비스 주체)을 탈취해 3시간 미만 만에 고객사 클라우드 특권 접근에 도달함
+D20261206-ultramob-ios-appstore-spyware|TA0001|T1566.002|확인|Osservatorio Nessuno 분석(THN 12/5) 확인(모바일 행위 Enterprise 준용): 이탈리아 통신사(TIM·Vodafone 등) 및 Lotto Italia 위장 피싱 포털 링크로 피해자에게 안드로이드 APK 설치 또는 iOS 단축어 실행을 유도함
+D20261206-ultramob-ios-appstore-spyware|TA0005|T1036|확인|Osservatorio Nessuno·Apple 확인(모바일 행위 Enterprise 준용): UltraMob을 정상 네트워크 진단 앱(MySupport)으로 위장해 App Store에 6개월간 잠입하고, 가짜 Meta 광고 앱 19종 및 안드로이드 가짜 '업데이트 중' 화면으로 위장·은폐함
+D20261206-ultramob-ios-appstore-spyware|TA0112|T1685|확인|Osservatorio Nessuno 확인(모바일 행위 Enterprise 준용): UltraMob 안드로이드 버전(Smart Scan)이 드로퍼로 제한 설정을 우회한 뒤 접근성 권한을 악용해 기기 보안 기능인 Google Play Protect를 비활성화함
+D20261206-ultramob-ios-appstore-spyware|TA0009|T1123|확인|Osservatorio Nessuno 확인: UltraMob iOS 버전이 무음 MP3 루프 재생으로 OS 백그라운드 중단을 막으며 피해자 기기 마이크 녹음을 지속 수집함
+D20261206-ultramob-ios-appstore-spyware|TA0009|T1113|확인|Osservatorio Nessuno 확인: UltraMob 안드로이드 3단계 페이로드가 피해자 기기 화면 스크린샷을 캡처해 수집함
+D20261206-ultramob-ios-appstore-spyware|TA0011|T1071.001|확인|Osservatorio Nessuno 확인: UltraMob iOS·안드로이드 에이전트가 WebSocket(HTTP 기반 응용 계층 프로토콜) 채널을 통해 C2 서버와 명령을 주고받음
+D20261206-ultramob-ios-appstore-spyware|TA0010|T1041|확인|Osservatorio Nessuno 확인: UltraMob이 수집한 연락처·사진·영상·마이크 녹음·메신저 대화를 WebSocket C2 채널을 통해 공격자 서버로 반출함
+D20261206-gskill-supplychain-releak-copilot|TA0001|T1195.002|확인|BleepingComputer·보안 연구(12/4) 확인: PC 하드웨어 제조사 G.SKILL 공식 웹사이트(gskill.com) 다운로드 링크가 악성 도메인(gskill[.]cfd)으로 변조돼 서명 없는 백도어 MSI가 배포됨
+D20261206-gskill-supplychain-releak-copilot|TA0002|T1204.002|확인|BleepingComputer·보안 연구 확인: G.SKILL 공식 사이트에서 조명 제어·드라이버 ZIP을 내려받은 Windows 사용자가 트로이목마 MSI 설치 파일을 실행하면서 백도어가 설치됨
+D20261206-gskill-supplychain-releak-copilot|TA0002|T1698|후보|Cato AI Labs(12/3)·MITRE CVE API(CVE-2026-78501) 확인: 읽지 않은 외부 이메일에 숨긴 간접 프롬프트 인젝션으로 Microsoft 365 Copilot의 신뢰 경계를 우회하는 제로클릭 공격 체인(MS 서버 패치 완료, 야생 악용 미확인으로 후보)
+D20261206-gskill-supplychain-releak-copilot|TA0010|T1700|후보|Cato AI Labs ReLeak 공개 확인: 간접 프롬프트 인젝션에 조종된 Microsoft 365 Copilot이 외부 이미지 릴레이·생성 파일 백그라운드 요청·코드 인터프리터 샌드박스 아웃바운드로 내부 테넌트 데이터를 자동 유출하는 체인(야생 악용 미확인, 후보)
+D20261206-daiso-rakuten-sonnen-mooney|TA0001|T1190|확인|라쿠텐증권 12/4 3차 공지·데일리시큐 209973 확인: 10/27 시험 환경에 설치된 외부업체 API를 겨냥해 웹방화벽(WAF) 경유 강제 설정이 누락된 서버로 침입함
+D20261206-daiso-rakuten-sonnen-mooney|TA0009|T1213|확인|라쿠텐증권(시험 서버 실명 고객정보 약 441만 건 반출) 및 일본 다이소(매장 특별주문 26만 6,080건 조회·반출) 각 공식 공지 확인
+D20261206-daiso-rakuten-sonnen-mooney|TA0040|T1486|추정|독일 바이에른 수사당국·조넨 게준트하이츠첸트룸 발표·데일리시큐 209976 확인: 의료기관 네트워크가 랜섬웨어 공격을 받아 IT 시스템 중단 및 전자처방·예약 마비가 발생했으나 실제 파일 암호화 여부(예방적 중단 포함 가능) 미명시로 추정

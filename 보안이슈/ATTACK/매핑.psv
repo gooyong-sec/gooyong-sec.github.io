@@ -955,3 +955,21 @@ D20261207-pipedream-perplexity-mixpanel|TA0009|T1213|확인|Pipedream 12/5 조�
 D20261207-japan-osakagas-beng-hokkoku-mizuno|TA0003|T1136|확인|일본 크루즈 클라우드 공지·데일리시큐 209999 확인: 12/3 사내 계정 점검 중 공격자가 무단 생성한 계정이 발견됨
 D20261207-japan-osakagas-beng-hokkoku-mizuno|TA0009|T1213|확인|일본 홋코쿠은행(방문예약 연인원 1만 368명)·미즈노 체육시설(80곳 약 5.5만 건 확인/가능성)·크루즈 클라우드(호텔 투숙객 여권번호 등 약 4,000건) 각 공식 발표·데일리시큐 확인
 D20261207-japan-osakagas-beng-hokkoku-mizuno|TA0040|T1486|확인|일본 비즈니스엔지니어링(B-EN-G) 12/3 공식 발표·데일리시큐 210005 확인: 랜섬웨어 공격으로 회계·판매관리·공급망 클라우드 고객사 4곳의 환경 데이터가 암호화돼 서비스가 중단됨
+D20261208-lges-15plants-lgcns-vdi-nvidia-kisa|TA0004|T1068|후보|KISA 보호나라(12/7)·MITRE CVE API 확인: NVIDIA GPU 드라이버 커널 OOB Write(CVE-2026-47561·47511)·UAF(CVE-2026-47500) 3건은 권한 상승·코드 실행 능력 보유(NHN클라우드 실제 악용 CVE 공식 매칭 미공개로 후보)
+D20261208-kdb-216-paysoft-6694-metam-lfmall-dhl|TA0001|T1190|확인|페이소프트 공지·데일리시큐 210058 확인: 11/28~29 공격자가 계정 찾기·비밀번호 재설정 과정의 취약점을 악용해 일부 계정에 접근함
+D20261208-kdb-216-paysoft-6694-metam-lfmall-dhl|TA0001|T1199|추정|DHL코리아(설문 위탁업체)·레고랜드 코리아(티켓팅 운영사 액세소 11/22 추가 접근)·페이소프트(후원단체/가맹점 확산) 각 공지·데일리시큐 확인 — 고객사 내부망 직접 침입은 미확인(위탁·솔루션사 보관 데이터 유출을 수탁 관계 위험으로 준용, 추정)
+D20261208-kdb-216-paysoft-6694-metam-lfmall-dhl|TA0009|T1213|확인|페이소프트(6,694명 동의서 이미지)·LF몰·DHL코리아(2차 1,031명+)·메타엠(임직원 ID·제출 비밀번호 포함)·레고랜드(바코드)·파르나스호텔(식음 예약정보) 및 한국산업은행(216명, 보도·잠정) 내부 저장소 유출 확인
+D20261208-busan-parking-adp-haengbokict|TA0009|T1213|확인|부산디자인진흥원(아시아디자인플랫폼 일부 첨부파일 무단 다운로드 확인)·행복ICT(세종·김포로컬푸드 회원·판매자 정산계좌·관리자 정보 포함 DB 덤프 파일 생성 확인) 각 공지·데일리시큐 210043~210045 확인
+D20261208-ms-exchange-0day-kev-145693|TA0001|T1566|확인|Microsoft(12/6)·CISA KEV(12/7)·SecurityAffairs 204892 확인: 비인증 공격자가 특수 제작 이메일을 피해자에게 발송해 OWA(Outlook Web Access)에서 열람하도록 유도하는 제로데이(CVE-2026-145693) 야생 악용 확인(전달 형태 미공개로 상위 기법 유지)
+D20261208-ms-exchange-0day-kev-145693|TA0002|T1059.007|확인|Microsoft·MITRE CVE API(CVE-2026-145693) 확인: OWA 크로스사이트 스크립팅(XSS) 결함 악용으로 피해자 브라우저 컨텍스트에서 임의 JavaScript를 실행함(OWA 브라우저 컨텍스트 XSS 실행 준용)
+D20261208-ms-exchange-0day-kev-145693|TA0009|T1114.002|후보|Microsoft 권고 확인: OWA 웹메일 세션에서 악성 JavaScript 실행 시 피해자 권한으로 이메일 열람·사칭 발송이 가능하나 야생 세부 사후 행위 미공개로 후보
+D20261208-apereo-cas-ai-9000-mfa|TA0001|T1190|확인|CrowdStrike(12/7)·THN·CyberScoop 확인: AI 보조 공격자가 10월 5일간 미국 물류사·보험사 등 3개 기업의 인터넷 노출 Apereo CAS SSO 서버에서 무인증 SpEL 인젝션 결함을 원격 악용함
+D20261208-apereo-cas-ai-9000-mfa|TA0006|T1552|확인|CrowdStrike(12/7) 확인: 침해된 Apereo CAS 백엔드 DB·서버에서 약 9,000개 MFA(TOTP) 시드, Kerberos 키탭, SAML·OAuth·JWT 서명 키 등 핵심 인증 비밀 자료를 탈취함
+D20261208-apereo-cas-ai-9000-mfa|TA0006|T1606.002|후보|CrowdStrike(12/7) 확인: 탈취한 SAML 서명 키로 임의 사용자 인증 토큰(SAML Assertion) 위조가 가능하나 실제 위조 행위 세부 관측 미명시로 후보(SAML 위조 기준)
+D20261208-teamviewer-10-submarine-98|TA0001|T1190|후보|Apache·TeamViewer·MITRE CVE API 확인: 은퇴 프로젝트 Apache Submarine 공개 API 인증 우회(CVE-2026-129817, 9.8점 보도, 패치 미출시)에 직접 해당하며 TeamViewer 클라이언트 무인증 RCE 체인(CVE-2026-125690, CVSS 10.0)은 벤더 기술 세부 비공개로 원격 노출 조건을 전제한 잠정 후보(양쪽 모두 야생 악용 미확인)
+D20261208-patchwork-123-109cinemas-1700k|TA0042|T1586.002|확인|Group-IB(12/7)·THN 확인: 인도 연계 Patchwork APT가 실제 침해된 정상 기관의 이메일 계정을 탈취해 123개 기관 대상 스피어피싱 발송 자원으로 악용함
+D20261208-patchwork-123-109cinemas-1700k|TA0001|T1566.001|확인|Group-IB(12/7)·THN 확인: 인도 연계 Patchwork APT가 파키스탄·중국·스리랑카 123개 기관을 겨냥해 암호 보호 RAR(.lnk 포함) 첨부 스피어피싱 이메일을 발송함
+D20261208-patchwork-123-109cinemas-1700k|TA0008|T1534|후보|Group-IB(12/7) 확인: Patchwork가 탈취한 정상 기관 메일함으로 스피어피싱을 발송했으나 동일 조직 내부 횡적 이동(내부 스피어피싱) 적용 여부 세부 미명시로 후보
+D20261208-patchwork-123-109cinemas-1700k|TA0002|T1204.002|확인|Group-IB(12/7) 확인: 피해자가 스피어피싱 첨부 암호 보호 RAR 내 악성 .lnk 바로가기 파일을 실행하면서 감염 체인이 작동함
+D20261208-patchwork-123-109cinemas-1700k|TA0002|T1059.001|확인|Group-IB(12/7) 확인: 악성 .lnk 바로가기 실행을 통해 PowerShell 명령을 구동하고 스파이 백도어 BADNEWS를 배포함
+D20261208-patchwork-123-109cinemas-1700k|TA0009|T1213|추정|일본 도큐레크리에이션 12/5 2차 공지·데일리시큐 210054 확인: 109시네마즈 웹사이트 침해 조사 중 포인트 회원 기록 약 170만 건 추가 유출 가능성이 높다고 발표했으나 확정 전 단계로 추정

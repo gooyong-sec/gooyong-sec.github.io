@@ -973,3 +973,27 @@ D20261208-patchwork-123-109cinemas-1700k|TA0008|T1534|후보|Group-IB(12/7) 확�
 D20261208-patchwork-123-109cinemas-1700k|TA0002|T1204.002|확인|Group-IB(12/7) 확인: 피해자가 스피어피싱 첨부 암호 보호 RAR 내 악성 .lnk 바로가기 파일을 실행하면서 감염 체인이 작동함
 D20261208-patchwork-123-109cinemas-1700k|TA0002|T1059.001|확인|Group-IB(12/7) 확인: 악성 .lnk 바로가기 실행을 통해 PowerShell 명령을 구동하고 스파이 백도어 BADNEWS를 배포함
 D20261208-patchwork-123-109cinemas-1700k|TA0009|T1213|추정|일본 도큐레크리에이션 12/5 2차 공지·데일리시큐 210054 확인: 109시네마즈 웹사이트 침해 조사 중 포인트 회원 기록 약 170만 건 추가 유출 가능성이 높다고 발표했으나 확정 전 단계로 추정
+D20261209-nightspire-hospitals-ransomware|TA0001|T1190|확인|경찰청 12/9 보안권고문(2026-C-0003) 확인: 외부 노출 DB 취약점과 포티넷 FortiOS 인증우회 결함(CVE-2024-55591)을 악용해 의료정보시스템 유지보수 업체에 침투
+D20261209-nightspire-hospitals-ransomware|TA0001|T1199|확인|경찰청 확인: 유지보수 업체를 먼저 침해한 뒤 업체가 보유한 병·의원 원격 접속정보를 탈취해 병·의원 내부로 침투(신뢰 관계 악용)
+D20261209-nightspire-hospitals-ransomware|TA0006|T1003|확인|경찰청 확인: Mimikatz로 관리자 인증정보 탈취
+D20261209-nightspire-hospitals-ransomware|TA0007|T1046|확인|경찰청 확인: Advanced IP Scanner로 내부망 탐색
+D20261209-nightspire-hospitals-ransomware|TA0008|T1021|확인|경찰청 확인: RDP·PsExec로 내부 시스템 확산
+D20261209-nightspire-hospitals-ransomware|TA0002|T1059|확인|경찰청 확인: PowerShell 스크립트 악용
+D20261209-nightspire-hospitals-ransomware|TA0011|T1219|확인|경찰청 확인: 정상 원격제어 프로그램 AnyDesk를 설치해 지속 접근
+D20261209-nightspire-hospitals-ransomware|TA0010|T1567|확인|경찰청 확인: WinSCP·MEGAcmd로 데이터 반출(웹/클라우드 서비스 경유)
+D20261209-nightspire-hospitals-ransomware|TA0040|T1486|확인|경찰청 확인: 탈취 후 랜섬웨어로 파일 암호화(이중 갈취), 피해기관 매출액 10% 규모 비트코인 요구
+D20261209-hyundaicard-ksd-breach|TA0009|T1213|확인|보안뉴스(12/8) 확인: 현대카드 '가맹점별 적립률 조회 페이지'(로그인 불필요)에서 가맹점주 80만명 개인정보 대량 수집
+D20261209-hyundaicard-ksd-breach|TA0009|T1213|확인|보안뉴스(12/8) 확인: 한국예탁결제원 증권대행 홈페이지에서 일부 개인주주 거주지 주소 정보 유출
+D20261209-nhnpayco-leak|TA0001|T1190|확인|보안뉴스(12/8) 확인: 전산 인프라 서비스의 보안 취약점을 악용해 관리자 권한 탈취
+D20261209-nhnpayco-leak|TA0004|T1068|확인|보안뉴스(12/8) 확인: 탈취한 권한으로 권한 상승해 서버 관리 영역 접근
+D20261209-nhnpayco-leak|TA0011|T1105|확인|보안뉴스(12/8) 확인: 서버 관리 영역에 악성 프로그램 설치
+D20261209-nhnpayco-leak|TA0009|T1213|확인|보안뉴스(12/8) 확인: 개인회원·가맹점회원 정보(이름·주소·휴대전화번호·계좌번호·CI·주민등록번호 등) 서버에서 유출
+D20261209-doordash-273m|TA0009|T1213|확인|DoorDash 공식 공지(11월 발견)·HIBP 확인: 비인가자가 AI 도구를 활용해 이용자 정보(이름·이메일·전화번호·배달지 주소)에 접근, 2.739억 건 규모 이메일 데이터셋이 다크웹에 유포
+D20261209-woolworths-14m|TA0009|T1213|확인|울워스그룹 12/4·12/6 공식 공지 확인: 외부 공격자가 고객 데이터베이스에 무단 접근해 약 1,400만 건 회원 기록(이름·생일·주소·이메일·전화번호·멤버십 카드번호) 노출
+D20261209-eagerbee-hivemind-ru-by|TA0005|T1027|확인|Kaspersky(12/4 공개) 확인: VMProtect·커스텀 XOR·zlib 압축으로 EAGERBEE·HiveMind 악성코드 난독화
+D20261209-eagerbee-hivemind-ru-by|TA0005|T1055|확인|Kaspersky 확인: svchost.exe 프로세스 메모리에 HiveMind 플러그인 주입·실행
+D20261209-eagerbee-hivemind-ru-by|TA0003|T1053|확인|Kaspersky 확인: 작업 스케줄러·AT 명령으로 지속성 확보 및 횡적 이동에 악용
+D20261209-eagerbee-hivemind-ru-by|TA0008|T1021|확인|Kaspersky 확인: WMI·RPC 호출로 임시 서비스를 생성해 내부망 확산
+D20261209-eagerbee-hivemind-ru-by|TA0011|T1572|확인|Kaspersky 확인: ShadowRelay가 인터넷 비연결 구간까지 트래픽을 중계(터널링)
+D20261209-eagerbee-hivemind-ru-by|TA0011|T1105|확인|Kaspersky 확인: EAGERBEE가 C2로부터 HiveMind 플러그인을 TLS로 전달받아 메모리에 로드
+D20261209-eagerbee-hivemind-ru-by|TA0006|T1003|확인|Kaspersky 확인: 프로세스 메모리 덤프로 인증정보 수집

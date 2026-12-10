@@ -997,3 +997,12 @@ D20261209-eagerbee-hivemind-ru-by|TA0008|T1021|확인|Kaspersky 확인: WMI·RPC
 D20261209-eagerbee-hivemind-ru-by|TA0011|T1572|확인|Kaspersky 확인: ShadowRelay가 인터넷 비연결 구간까지 트래픽을 중계(터널링)
 D20261209-eagerbee-hivemind-ru-by|TA0011|T1105|확인|Kaspersky 확인: EAGERBEE가 C2로부터 HiveMind 플러그인을 TLS로 전달받아 메모리에 로드
 D20261209-eagerbee-hivemind-ru-by|TA0006|T1003|확인|Kaspersky 확인: 프로세스 메모리 덤프로 인증정보 수집
+D20261206-11st-aurora-woongjin|TA0009|T1213|확인|보안뉴스(12/9) 확인: 웅진씽크빅 '스마트올 CP서비스'에서 회원 코드·이름·학년 추가 유출 확인
+D20261210-cisa-kev-cisco-f5-ms-linux|TA0001|T1190|확인|CISA KEV 확인: Cisco Secure Email Gateway(CVE-2026-131530) 인증 없이 SMTP 헤더에 코드를 삽입해 root 권한 명령 실행, 실제 악용 확인
+D20261210-cisa-kev-cisco-f5-ms-linux|TA0001|T1190|확인|CISA KEV 확인: F5 BIG-IP APM(CVE-2026-145717) VDI 프로필 평가식 삽입(eval injection)으로 인증 없는 TMM 코드 실행, 실제 악용 확인
+D20261210-cisa-kev-cisco-f5-ms-linux|TA0001|T1190|확인|CISA KEV 확인: Microsoft .NET Framework(CVE-2026-142748) ASP.NET 동적 컴파일 파이프라인 코드 주입, 실제 악용 확인
+D20261210-cisa-kev-cisco-f5-ms-linux|TA0004|T1068|확인|CISA KEV 확인: Linux 커널 BPF reuseport 경쟁조건(CVE-2026-52910, UAF)으로 로컬 권한상승, 실제 악용 확인
+D20261210-australiapost-5m|TA0009|T1213|확인|Australia Post 공식 공지 확인: 비인가 접근으로 고객 약 500만명·직원 33만5천명 데이터베이스 노출
+D20261210-ivanti-iis2bleed|TA0001|T1190|후보|Previdian 허니팟 확인: Ivanti ITSM(CVE-2026-126124) 역직렬화 공격 페이로드 관측, 실제 기업 침해 성공 여부는 미확인
+D20261210-soop-sqli|TA0001|T1190|확인|SOOP 공식 공지(12/9) 확인: 숲토어 제휴 관리 기능의 SQL 삽입 취약점을 악용해 데이터베이스에 비정상 접근
+D20261210-soop-sqli|TA0009|T1213|확인|SOOP 공식 공지(12/9) 확인: 회원 ID·포인트·주문정보 및 제휴 연동 토큰이 데이터베이스에서 유출

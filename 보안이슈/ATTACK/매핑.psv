@@ -1017,3 +1017,36 @@ D20261211-nestle-confirmed|TA0009|T1213|확인|네슬레 공식 공지(12/10) �
 D20261211-lotteon-leak|TA0009|T1213|확인|롯데ON 공식 공지(12/10) 확인: 불법 로그인으로 개인회원 714만 명의 개인정보(환불계좌·배송지·공동현관 비밀번호 포함) 노출 가능성 확인
 D20261211-coway-mobile-auth|TA0001|T1190|확인|코웨이 공식 공지 확인: 판매인용 모바일 주문 시스템의 인증 취약점을 악용해 데이터베이스에 비정상 접근
 D20261211-coway-mobile-auth|TA0009|T1213|확인|코웨이 공식 공지 확인: 고객 성명·주소·주문정보 등 7만8천 명 개인정보가 업무 시스템에서 유출
+D20261212-vite-kev-rce|TA0001|T1190|확인|CISA KEV·Vite 권고 확인: 네트워크에 노출된 Vite 개발 서버의 모듈 식별자 처리 결함(CVE-2026-140097)을 실제 공격에 악용
+D20261212-github-may-final|TA0001|T1195.001|확인|GitHub 최종 보고서 확인: 악성 Nx Console VS Code 확장 프로그램 자동 업데이트로 직원 개발 장비와 OAuth 토큰 침해
+D20261212-github-may-final|TA0006|T1528|확인|GitHub 확인: 악성 확장이 직원 GitHub CLI OAuth 토큰을 탈취
+D20261212-github-may-final|TA0006|T1552|확인|GitHub 확인: 공격자가 내부 저장소 11곳에서 워크플로를 실행해 저장소·조직 비밀값을 출력·확보
+D20261212-github-may-final|TA0005|T1070|확인|GitHub 확인: 비밀값 탈취에 사용한 GitHub Actions 워크플로 실행 기록을 삭제
+D20261212-github-may-final|TA0009|T1213|확인|GitHub 확인: 약 4,300개 내부 저장소를 복사하고 내부 GitHub API·Slack에서 추가 비밀을 조회
+D20261212-plume-castle|TA0001|T1190|확인|Google GTIG·Mandiant 확인: SharePoint CVE-2026-56164를 패치 전 제로데이로 악용해 기존 침해 서버에 재진입하고 NetScaler 의심 취약점도 악용(SharePoint 결함을 최초 침투로 단정하지 않음)
+D20261212-plume-castle|TA0003|T1542|확인|Google GTIG·Mandiant 확인: NetScaler 부트로더를 FLASHHILL로 교체해 재부팅·펌웨어 업그레이드 뒤에도 지속
+D20261212-plume-castle|TA0005|T1542|확인|Google GTIG·Mandiant 확인: 부팅 단계 악성코드와 SMOKEHILL로 일반 EDR을 우회하고 업그레이드 뒤 악성 부품 복원
+D20261212-plume-castle|TA0003|T1505|확인|Google GTIG·Mandiant 확인: NetScaler·SharePoint·StoreFront에 PHP·ASP.NET 웹셸과 악성 Apache 모듈 설치
+D20261212-plume-castle|TA0006|T1552|확인|Google GTIG·Mandiant 확인: ASP.NET 암호키·SharePoint SQL 연결 문자열·서비스 계정 비밀 수집
+D20261212-plume-castle|TA0006|T1003|확인|Google GTIG·Mandiant 확인: IIS·WinRM 프로세스에서 LSASS 메모리를 직접 읽어 인증정보 수집
+D20261212-plume-castle|TA0004|T1078|확인|Google GTIG·Mandiant 확인: 훔친 특권·시스템 관리 서비스 계정으로 도메인 관리자 권한까지 확대
+D20261212-plume-castle|TA0008|T1021|확인|Google GTIG·Mandiant 확인: WinRM·SMB 다단 세션으로 점프호스트·SCCM·Exchange·도메인 컨트롤러 이동
+D20261212-plume-castle|TA0007|T1087|확인|Google GTIG·Mandiant 확인: Active Directory 사용자·그룹·권한과 로그인 세션 조사
+D20261212-plume-castle|TA0007|T1018|확인|Google GTIG·Mandiant 확인: 내부 SMB 서버·네트워크 연결과 원격 시스템 조사
+D20261212-plume-castle|TA0009|T1560|확인|Google GTIG·Mandiant 확인: 수집 자료를 압축해 .log·.logs 파일로 위장
+D20261212-plume-castle|TA0009|T1074|확인|Google GTIG·Mandiant 확인: 반출 전 압축 자료를 C:\ProgramData에 중간 저장
+D20261212-plume-castle|TA0009|T1039|확인|Google GTIG·Mandiant 확인: 원격 SMB 공유에서 지식재산·기업 자료 수집
+D20261212-plume-castle|TA0005|T1070|확인|Google GTIG·Mandiant 확인: IIS 로그에서 악성 요청 기록 행 삭제·파일 시간 조작·임시 파일 덮어쓰기와 삭제로 흔적 제거
+D20261212-plume-castle|TA0010|T1041|확인|Google GTIG·Mandiant 확인: WinRM·웹 요청 기반 C2 프록시 통로로 정찰 자료와 지식재산 반출
+D20261212-chaos-checkmate|TA0001|T1078|확인|독일·우크라이나 수사기관 확인: IT 지원 사칭으로 얻은 로그인 정보를 사용해 피해 조직에 접근
+D20261212-chaos-checkmate|TA0011|T1219|확인|수사기관 확인: 피해 직원에게 정상 원격접속 소프트웨어를 설치하게 해 내부 시스템 조종
+D20261212-chaos-checkmate|TA0040|T1486|확인|수사기관 확인: 피해 시스템 파일을 암호화하고 복구·비공개 대가로 몸값 요구
+D20261212-ryanair-apexx-500k|TA0009|T1213|확인|Ryanair 발표 확인: 비인가자가 결제업체 Apexx 데이터베이스에서 승객 약 50만 명의 이름·연락처·예약번호에 접근
+D20261212-globalfinance-api|TA0001|T1190|확인|글로벌금융판매 공지 확인: 영업지원시스템 API 취약점을 외부 비인가 접근에 악용
+D20261212-globalfinance-api|TA0001|T1078|확인|글로벌금융판매 공지 확인: 공격자가 협력업체 계정으로 영업지원시스템에 무단 접속
+D20261212-globalfinance-api|TA0009|T1213|확인|글로벌금융판매 공지 확인: 일부 고객·임직원·설계사 정보를 조회, 실제 외부 반출 범위와 피해 인원은 조사 중
+D20261212-qesg-saas|TA0001|T1190|확인|퀀티파이드이에스지 공지 확인: 서비스 서버 취약점을 악용해 설정정보 탈취
+D20261212-qesg-saas|TA0003|T1136|확인|퀀티파이드이에스지 공지 확인: 공격자가 새 계정을 생성(관리자 권한 확보의 구체 방식은 미공개)
+D20261212-qesg-saas|TA0006|T1552|확인|퀀티파이드이에스지 공지 확인: 서버 접속키·DB 비밀번호·외부 연동 키 탈취
+D20261212-qesg-saas|TA0009|T1213|확인|퀀티파이드이에스지 공지 확인: 회원 목록을 조회해 이름·이메일·회원번호 유출
+D20261212-gangnamunni-july-172m|TA0009|T1213|확인|힐링페이퍼 발표 확인: 상담 내역 조회 API 비정상 접근으로 국내외 약 172만 명의 신원·상담·시술·사진 등 자료 유출

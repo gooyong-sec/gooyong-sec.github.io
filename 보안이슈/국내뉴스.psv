@@ -335,3 +335,11 @@
 2026-12-11|정책·제재|데일리시큐(개인정보보호위원회 발표 인용)|개인정보 유출 신고가 1,019건으로 늘어난 상황에 대응해 개인정보보호위원회가 기업·기관 대상 긴급 보안 기술지원 체계를 가동했다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210185|
 2026-12-11|정책·제재|데일리시큐(정부 발표 인용)|알뜰폰 업계의 잇단 해킹에 대응해 정부가 연내 민관 합동 모의해킹과 긴급 보안점검을 추진한다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210181|
 2026-12-11|침해사고|데일리시큐(공격자 주장 보도)|랜섬웨어 조직 메타인크립터가 국내 기업으로 분류된 두 곳을 해킹해 각각 50만 달러를 요구했다고 주장했으나 기업·관계기관 확인과 실제 유출 증거는 없다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210167|D20261110-metaencryptor
+2026-12-12|침해사고|데일리시큐(다크웹 모니터링 보도)|다크웹 포럼 게시자가 굿닥 관련 한국 의료 개인정보 약 580만 건(64개 의료기관 예약정보 77만 건·주민등록번호 포함 주장)을 무료 공개한 정황이 포착됐으나 진위와 실제 유출 범위는 추가 검증이 필요하다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210202|D20261202-goodoc-53k-kakaovx-minda-boram
+2026-12-12|침해사고|데일리시큐(회사 공지 인용)|웅진씽크빅이 12일 수정 공지에서 AI스피킹 5,294건 등 서비스별 합산 5,441건과 교사·임직원 인사정보(직급·급여액 포함) 유출을 추가 확인했으며 서비스 간 중복 제외 인원은 미확인이라는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210197|D20261210-woongjin-freedlife
+2026-12-13|침해사고|데일리시큐(공동 공지 인용)|세종로컬푸드와 위탁 운영사 행복ICT가 11일 공동 추가 공지에서 농가 대표자·담당자 개인정보와 판매대금 정산계좌 정보의 실제 유출을 공식 확인했으며 피해 규모와 공격 경로는 미공개라는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210203|D20261208-busan-parking-adp-haengbokict
+2026-12-13|침해사고|데일리시큐(회사 공지 인용)|보이저엑스가 온글잎 개인정보 유출 추가 공지에서 2023년 갤럭시 S23 행사·와디즈 펀딩 이용자까지 피해 대상이 확대됐으며 이름·연락처·생년월일과 현금영수증 발급정보가 포함됐다고 밝힌 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210211|
+2026-12-13|침해사고|데일리시큐(기관 안내문 인용)|식품의약품안전처 식의약데이터포털 오픈API의 의료제품 행정처분 사유에 성명·소속 등 개인정보 118건이 포함돼 민간 플랫폼으로 공개됐으며 노출 기간과 수집 플랫폼 규모는 미공개라는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210210|
+2026-12-12|침해사고|데일리시큐(회사 공지 인용)|소개팅 앱 아만다 운영사 링크허브가 회원 주소록 유출로 서비스에 가입한 적 없는 비회원의 휴대전화번호와 일부 이름까지 유출된 사실을 추가 공지했다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210195|D20261203-amanda-7m-uphone-goodoc-93k
+2026-12-12|침해사고|데일리시큐(회사 공지 인용)|에어프레미아가 11월 고객센터 위탁사 메타엠 침해에 이어 외부 분석업체 믹스패널 해킹으로 회원·비회원 고객의 인적정보와 이용 행동정보 유출 가능성을 공지했다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210194|D20261207-pipedream-perplexity-mixpanel
+2026-12-13|침해사고|데일리시큐(보도)|극동대 해킹 여파에 따른 보안 점검 과정에서 교내 인터넷과 정보시스템 접속 장애가 발생했다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210205|

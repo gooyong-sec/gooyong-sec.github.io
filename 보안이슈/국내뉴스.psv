@@ -343,3 +343,6 @@
 2026-12-12|침해사고|데일리시큐(회사 공지 인용)|소개팅 앱 아만다 운영사 링크허브가 회원 주소록 유출로 서비스에 가입한 적 없는 비회원의 휴대전화번호와 일부 이름까지 유출된 사실을 추가 공지했다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210195|D20261203-amanda-7m-uphone-goodoc-93k
 2026-12-12|침해사고|데일리시큐(회사 공지 인용)|에어프레미아가 11월 고객센터 위탁사 메타엠 침해에 이어 외부 분석업체 믹스패널 해킹으로 회원·비회원 고객의 인적정보와 이용 행동정보 유출 가능성을 공지했다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210194|D20261207-pipedream-perplexity-mixpanel
 2026-12-13|침해사고|데일리시큐(보도)|극동대 해킹 여파에 따른 보안 점검 과정에서 교내 인터넷과 정보시스템 접속 장애가 발생했다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210205|
+2026-12-13|침해사고|데일리시큐(보안기업 분석 인용)|MS 'NemesIIS'(CVE-2026-142748) 악용 피해가 나흘 만에 전 세계 3,066개 조직 3,395대 서버로 늘었고 Sorry 랜섬웨어 배포와 한국 제약기업 기밀문서 약 5.5GB 탈취 정황도 관측됐다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210215|D20261211-nemesiis-mallox-iis3247
+2026-12-13|침해사고|데일리시큐(그린피스 공지 인용)|재단법인 그린피스의 과거 후원 안내 위탁업체 메타엠이 위탁업무 종료 2년 이상 지나도록 상담 이력을 파기하지 않아 해킹으로 후원자 15명의 휴대전화번호가 유출됐다는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210214|D20261115-coinone-metam
+2026-12-13|정책·제재|데일리시큐(분석)|한국 국가안보실의 '2026 국가 사이버안보 전략'(12/10)과 미국 백악관 NSPM-19(12/11)를 비교한 결과 미국은 자산식별 30일·노후시스템 12개월 교체 등 이행 기한과 조건부 제재 감면을 명문화했으나 한국은 후속 세부 실행계획 마련이 과제라는 보도.|https://www.dailysecu.com/news/articleView.html?idxno=210212|

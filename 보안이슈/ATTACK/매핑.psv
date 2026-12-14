@@ -1056,3 +1056,12 @@ D20261213-avant-11m-breach|TA0009|T1213|확인|오리건주 법무부 공시 확
 D20261213-pulmuone-570k|TA0009|T1213|확인|풀무원 공식 공지 확인: 외부 불법 접근으로 샵풀무원 회원 약 57만 명(휴면 회원 69%·공동현관 비밀번호 5,800건 포함) 개인정보 무단 조회·유출
 D20261213-pac-os-vuln|TA0001|T1190|확인|언론중재위원회 안내문 확인: 전자신청시스템 서버의 운영체제(OS) 취약점을 악용해 무단 접속
 D20261213-pac-os-vuln|TA0009|T1213|확인|언론중재위원회 안내문 확인: 침입 후 악성 프로그램을 실행하고 신청인·피신청인 및 신분증 사본이 저장된 데이터베이스 조회
+D20261214-stormbamboo-sliver|TA0001|T1566.002|확인|Volexity 확인: 침해된 네팔 주정부 계정에서 해킹된 인도 정부 사이트 링크가 담긴 홍수 위장 스피어피싱 이메일 발송
+D20261214-stormbamboo-sliver|TA0112|T1553.005|확인|Volexity 확인: 중첩 압축파일 구조로 Windows Mark-of-the-Web(MOTW) 보안 경고 우회
+D20261214-stormbamboo-sliver|TA0042|T1588|확인|Volexity 확인: HEADACHE 로더를 통해 공개 원격제어 프레임워크 Sliver를 확보·배포
+D20261214-eveonline-fenris-breach|TA0001|T1078|확인|Fenris Creations 공지 확인: 자사 웹사이트에서 유출된 내부 로그인 서비스 자격 증명으로 접근
+D20261214-eveonline-fenris-breach|TA0009|T1213|확인|Fenris Creations 공지 확인: 이용자 계정명·이메일·캐릭터명 및 2019년 이전 가입자 실명·생년월일 대량 수집
+D20261214-clinique-bizet-bdms|TA0040|T1486|확인|파리 검찰·병원 발표 확인: 프랑스 Clinique Bizet 대상 랜섬웨어 공격과 몸값 요구로 핵심 의료 시스템 마비
+D20261214-clinique-bizet-bdms|TA0009|T1213|확인|BDMS 공식 발표 확인: 태국 계열 병원에서 고객 성명·연락처·주소 등 기본 개인정보 비인가 접근
+D20261214-artex-2500-korea-344|TA0042|T1588|확인|스텔스몰 추적 확인: 7개국 2,500대(한국 344대) ARTEX 인프라 일부에서 Cobalt Strike·Sliver 등 C2 도구 확보·동시 운영
+D20261214-nicevan-45k|TA0009|T1213|확인|나이스정보통신 공지 확인: 머니플러스·단말기 출고관리(SAP ERP)에서 가맹점·임직원 개인정보 45,980건 유출

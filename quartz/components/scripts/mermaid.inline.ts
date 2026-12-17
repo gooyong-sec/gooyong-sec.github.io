@@ -214,17 +214,41 @@ function tintSemantic(svg: SVGElement, bg: string) {
   }
 }
 
+// mermaid.esm.min.mjs is fetched from a CDN at runtime (every visitor's browser makes this
+// request); that fetch itself, or the CDN being briefly slow/unreachable, is the only thing
+// that can make a diagram fail to render. Show a clear notice instead of leaving raw diagram
+// source text on the page when that happens.
+function showMermaidLoadError(nodes: NodeListOf<HTMLElement>) {
+  for (const node of nodes) {
+    const pre = node.parentElement as HTMLPreElement
+    if (!pre || pre.previousElementSibling?.classList.contains("mermaid-load-error")) continue
+    const notice = document.createElement("div")
+    notice.className = "mermaid-load-error"
+    notice.textContent =
+      "⚠️ 다이어그램을 불러오지 못했습니다 (외부 스크립트 로드 실패). 아래는 원본 다이어그램 코드입니다."
+    pre.before(notice)
+  }
+}
+
 let mermaidImport = undefined
 document.addEventListener("nav", async () => {
   const center = document.querySelector(".center") as HTMLElement
   const nodes = center.querySelectorAll("code.mermaid") as NodeListOf<HTMLElement>
   if (nodes.length === 0) return
 
-  mermaidImport ||= await import(
-    // @ts-ignore
-    "https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs"
-  )
-  const mermaid = mermaidImport.default
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let mermaid: any
+  try {
+    mermaidImport ||= await import(
+      // @ts-ignore
+      "https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs"
+    )
+    mermaid = mermaidImport.default
+  } catch (err) {
+    console.error("mermaid: failed to load from CDN", err)
+    showMermaidLoadError(nodes)
+    return
+  }
 
   const textMapping: WeakMap<HTMLElement, string> = new WeakMap()
   for (const node of nodes) {
@@ -305,7 +329,13 @@ document.addEventListener("nav", async () => {
       },
     })
 
-    await mermaid.run({ nodes })
+    try {
+      await mermaid.run({ nodes })
+    } catch (err) {
+      console.error("mermaid: failed to render diagram", err)
+      showMermaidLoadError(nodes)
+      return
+    }
     for (const node of nodes) {
       const svg = node.querySelector("svg")
       if (svg) tintSemantic(svg, bg)

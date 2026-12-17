@@ -130,6 +130,16 @@ pre {
   }
 }
 
+.mermaid-load-error {
+  margin-bottom: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--tertiary);
+  border-radius: 8px;
+  background-color: var(--highlight);
+  color: var(--darkgray);
+  font-size: 0.9rem;
+}
+
 // Diagram polish: rounded shapes, slightly firmer strokes, quieter subgraphs and edge labels.
 :is(code.mermaid, .mermaid-content) svg {
   .node rect,

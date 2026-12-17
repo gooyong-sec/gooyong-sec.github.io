@@ -8,9 +8,14 @@ interface Options {
 }
 
 export default ((opts?: Options) => {
-  const Footer: QuartzComponent = ({ displayClass, cfg }: QuartzComponentProps) => {
+  const Footer: QuartzComponent = ({ displayClass, cfg, fileData }: QuartzComponentProps) => {
     const year = new Date().getFullYear()
-    const links = opts?.links ?? []
+    const lang = fileData.slug?.startsWith("en/") || fileData.slug === "en" ? "en" : "ko"
+    const links = {
+      [lang === "en" ? "About" : "소개"]: `/${lang}/about`,
+      [lang === "en" ? "Privacy Policy" : "개인정보처리방침"]: `/${lang}/privacy-policy`,
+      ...(opts?.links ?? {}),
+    }
     return (
       <footer class={`${displayClass ?? ""}`}>
         <p>

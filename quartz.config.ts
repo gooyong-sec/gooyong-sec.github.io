@@ -8,7 +8,7 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "gooyong-sec",
+    pageTitle: "SshCurity",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
@@ -25,27 +25,32 @@ const config: QuartzConfig = {
         body: "Source Sans Pro",
         code: "IBM Plex Mono",
       },
+      // Two named, owned palettes (see docs/theme-palettes.md for the WCAG AA
+      // contrast table): "C" 화이트 모던 테크 (lightMode) and "B" 다크 엔지니어
+      // (darkMode). Both feed Mermaid's runtime theme (mermaid.inline.ts reads
+      // these same --light/--dark/--secondary/--tertiary vars), code blocks,
+      // callouts and tables, so there is a single source of truth per theme.
       colors: {
         lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#fff23688",
+          light: "#ffffff",
+          lightgray: "#e3e7ec",
+          gray: "#636b7d",
+          darkgray: "#475065",
+          dark: "#1b2330",
+          secondary: "#2457d6",
+          tertiary: "#086890",
+          highlight: "rgba(36, 87, 214, 0.08)",
+          textHighlight: "#bfdbfe99",
         },
         darkMode: {
-          light: "#0a0e14",
-          lightgray: "#1a2130",
-          gray: "#4b5768",
-          darkgray: "#c3cad6",
+          light: "#0b0f14",
+          lightgray: "#1c2530",
+          gray: "#7e8fa3",
+          darkgray: "#aab4c0",
           dark: "#e6edf3",
-          secondary: "#38bdf8",
+          secondary: "#35d0ea",
           tertiary: "#4ade80",
-          highlight: "rgba(56, 189, 248, 0.1)",
+          highlight: "rgba(53, 208, 234, 0.12)",
           textHighlight: "#4ade8055",
         },
       },

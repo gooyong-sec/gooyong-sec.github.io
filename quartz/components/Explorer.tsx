@@ -8,6 +8,7 @@ import { i18n } from "../i18n"
 import { FileTrieNode } from "../util/fileTrie"
 import OverflowListFactory from "./OverflowList"
 import { concatenateResources } from "../util/resources"
+import { currentLang } from "../util/i18nRouting"
 
 type OrderEntries = "sort" | "filter" | "map"
 
@@ -60,8 +61,17 @@ export default ((userOpts?: Partial<Options>) => {
   const opts: Options = { ...defaultOptions, ...userOpts }
   const { OverflowList, overflowListAfterDOMLoaded } = OverflowListFactory()
 
-  const Explorer: QuartzComponent = ({ cfg, displayClass }: QuartzComponentProps) => {
+  const Explorer: QuartzComponent = ({ cfg, fileData, displayClass }: QuartzComponentProps) => {
     const id = `explorer-${numExplorers++}`
+
+    // Content is split into separate /ko/ and /en/ trees; only show the tree that
+    // matches the current page's language so the other one doesn't show up as a
+    // second, identically-titled root in the tree.
+    const lang = fileData.slug ? currentLang(fileData.slug) : undefined
+    const otherLangSegment = lang === "ko" ? "en" : lang === "en" ? "ko" : undefined
+    const filterFnSource = otherLangSegment
+      ? `(node) => (${opts.filterFn.toString()})(node) && node.slugSegment !== "${otherLangSegment}"`
+      : opts.filterFn.toString()
 
     return (
       <div
@@ -72,7 +82,7 @@ export default ((userOpts?: Partial<Options>) => {
         data-data-fns={JSON.stringify({
           order: opts.order,
           sortFn: opts.sortFn.toString(),
-          filterFn: opts.filterFn.toString(),
+          filterFn: filterFnSource,
           mapFn: opts.mapFn.toString(),
         })}
       >

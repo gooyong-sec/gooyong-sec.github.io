@@ -228,7 +228,10 @@ async function setupExplorer(currentSlug: FullSlug) {
       // try to scroll to the active element if it exists
       const activeElement = explorerUl.querySelector(".active")
       if (activeElement) {
-        activeElement.scrollIntoView({ behavior: "smooth" })
+        // block/inline "nearest" keeps this scoped to the explorer's own scrollbox;
+        // the default "start" alignment drags ancestor scroll containers (the whole
+        // page) down too, so every page load jumped the viewport past the page header.
+        activeElement.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" })
       }
     }
 

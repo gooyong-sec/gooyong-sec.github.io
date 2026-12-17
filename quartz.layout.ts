@@ -37,6 +37,7 @@ export const defaultContentPageLayout: PageLayout = {
   ],
   left: [
     Component.PageTitle(),
+    Component.LanguageSwitch(),
     Component.SecurityIssuesLink(),
     Component.CvePocLink(),
     Component.MobileOnly(Component.Spacer()),
@@ -51,6 +52,7 @@ export const defaultContentPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({ sortFn: explorerSortFn }),
+    Component.SidebarTags(),
   ],
   right: [
     Component.DesktopOnly(Component.TableOfContents()),
@@ -64,6 +66,7 @@ export const defaultListPageLayout: PageLayout = {
   beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
   left: [
     Component.PageTitle(),
+    Component.LanguageSwitch(),
     Component.SecurityIssuesLink(),
     Component.CvePocLink(),
     Component.MobileOnly(Component.Spacer()),
@@ -77,6 +80,7 @@ export const defaultListPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({ sortFn: explorerSortFn }),
+    Component.SidebarTags(),
   ],
   right: [],
 }

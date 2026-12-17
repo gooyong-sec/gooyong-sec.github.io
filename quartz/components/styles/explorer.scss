@@ -35,6 +35,14 @@
   min-height: 1.2rem;
   flex: 0 1 auto;
 
+  // Desktop: give the track tree priority over the other optional sidebar
+  // widgets (tags, nav links) so all 8 top-level tracks stay reachable
+  // without a cramped nested scrollbox cutting them off mid-list.
+  @media all and not ($mobile) {
+    flex: 1 1 auto;
+    min-height: 10rem;
+  }
+
   &.collapsed {
     flex: 0 1 1.2rem;
 

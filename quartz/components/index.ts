@@ -26,6 +26,8 @@ import ConditionalRender from "./ConditionalRender"
 import SecurityIssuesLink from "./SecurityIssuesLink"
 import CvePocLink from "./CvePocLink"
 import PageNavigation from "./PageNavigation"
+import LanguageSwitch from "./LanguageSwitch"
+import SidebarTags from "./SidebarTags"
 
 export {
   ArticleTitle,
@@ -56,4 +58,6 @@ export {
   SecurityIssuesLink,
   CvePocLink,
   PageNavigation,
+  LanguageSwitch,
+  SidebarTags,
 }

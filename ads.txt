@@ -1,0 +1,3 @@
+# AdSense placeholder — not active yet.
+# Once a real AdSense publisher ID is issued, uncomment and fill in the line below:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

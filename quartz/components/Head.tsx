@@ -5,12 +5,14 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { CustomOgImagesEmitterName } from "../plugins/emitters/ogImage"
+import { currentLang, resolveAlternateSlug } from "../util/i18nRouting"
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
     fileData,
     externalResources,
     ctx,
+    allFiles,
   }: QuartzComponentProps) => {
     const titleSuffix = cfg.pageTitleSuffix ?? ""
     const title =
@@ -36,6 +38,24 @@ export default (() => {
     )
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
 
+    // hreflang: ko and en are the only two site languages. The root chooser page ("index")
+    // isn't itself translated - it always points at each language's home page. Everywhere
+    // else, only declare an alternate when a genuine counterpart exists; otherwise a visitor
+    // (or crawler) following hreflang lands on an unrelated page instead of a real translation.
+    const slug = fileData.slug ?? ("index" as FullSlug)
+    const hreflangLinks =
+      slug === "index"
+        ? (["ko", "en"] as const).map((lang) => ({
+            lang,
+            href: joinSegments(url.toString(), `${lang}/` as FullSlug),
+          }))
+        : currentLang(slug)
+          ? (["ko", "en"] as const)
+              .map((lang) => ({ lang, href: resolveAlternateSlug(slug, lang, allFiles) }))
+              .filter((l): l is { lang: "ko" | "en"; href: FullSlug } => l.href !== undefined)
+              .map((l) => ({ lang: l.lang, href: joinSegments(url.toString(), l.href) }))
+          : []
+
     return (
       <head>
         <title>{title}</title>
@@ -50,7 +70,6 @@ export default (() => {
             )}
           </>
         )}
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         <meta name="og:site_name" content={cfg.pageTitle}></meta>
@@ -81,6 +100,17 @@ export default (() => {
             <link rel="canonical" href={socialUrl} />
             <meta property="twitter:url" content={socialUrl}></meta>
           </>
+        )}
+
+        {hreflangLinks.map(({ lang, href }) => (
+          <link rel="alternate" hreflang={lang} href={href} />
+        ))}
+        {hreflangLinks.length > 0 && (
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={hreflangLinks.find((l) => l.lang === "ko")?.href}
+          />
         )}
 
         <link rel="icon" href={iconPath} />

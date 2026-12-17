@@ -230,6 +230,24 @@ function showMermaidLoadError(nodes: NodeListOf<HTMLElement>) {
   }
 }
 
+// A stalled/offline CDN fetch otherwise leaves the dynamic import pending forever, so nothing
+// ever shows the fallback notice - race it against a bounded wait instead.
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`mermaid: CDN import timed out after ${ms}ms`)), ms)
+    promise.then(
+      (v) => {
+        clearTimeout(timer)
+        resolve(v)
+      },
+      (e) => {
+        clearTimeout(timer)
+        reject(e)
+      },
+    )
+  })
+}
+
 let mermaidImport = undefined
 document.addEventListener("nav", async () => {
   const center = document.querySelector(".center") as HTMLElement
@@ -239,9 +257,12 @@ document.addEventListener("nav", async () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let mermaid: any
   try {
-    mermaidImport ||= await import(
-      // @ts-ignore
-      "https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs"
+    mermaidImport ||= await withTimeout(
+      import(
+        // @ts-ignore
+        "https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs"
+      ),
+      9000,
     )
     mermaid = mermaidImport.default
   } catch (err) {

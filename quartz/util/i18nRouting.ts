@@ -17,14 +17,24 @@ export function currentLang(slug: FullSlug): SiteLang | undefined {
   return undefined
 }
 
-// Falls back to the target language's home page when the translated counterpart doesn't
-// exist yet (expected for most /en/ pages while translation is still phase 2 work).
+// Returns the matching page in the other language, or undefined when no genuine counterpart
+// exists yet (most individual /ko/ articles have no /en/ translation at all while translation
+// is still phase 2 work) - callers should omit the hreflang alternate in that case rather than
+// point it at an unrelated page.
 export function resolveAlternateSlug(
   slug: FullSlug,
   lang: SiteLang,
   allFiles: QuartzPluginData[],
-): FullSlug {
+): FullSlug | undefined {
   const candidate = otherLangSlug(slug, lang)
-  if (candidate && allFiles.some((f) => f.slug === candidate)) return candidate
-  return `${lang}/` as FullSlug
+  if (!candidate) return undefined
+  if (allFiles.some((f) => f.slug === candidate)) return candidate
+  // candidate may be a folder-listing page: Quartz auto-generates one for every folder that
+  // has at least one file in it, even when the folder has no index.md of its own, so it never
+  // shows up in allFiles directly. Treat it as a genuine counterpart if the folder has content.
+  if (candidate.endsWith("/index")) {
+    const folderPrefix = candidate.slice(0, -"index".length)
+    if (allFiles.some((f) => f.slug?.startsWith(folderPrefix))) return candidate
+  }
+  return undefined
 }

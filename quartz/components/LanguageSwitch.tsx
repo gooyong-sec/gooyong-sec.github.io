@@ -12,8 +12,11 @@ const LanguageSwitch: QuartzComponent = ({
   const lang = currentLang(slug)
   const baseDir = pathToRoot(slug)
 
-  const koHref = lang ? resolveAlternateSlug(slug, "ko", allFiles) : ("ko/" as FullSlug)
-  const enHref = lang ? resolveAlternateSlug(slug, "en", allFiles) : ("en/" as FullSlug)
+  // Unlike hreflang (which should omit an alternate it isn't sure about), this switcher link
+  // always needs somewhere to go - fall back to that language's home page when there's no
+  // genuine translated counterpart for the current page yet.
+  const koHref = lang ? (resolveAlternateSlug(slug, "ko", allFiles) ?? ("ko/" as FullSlug)) : ("ko/" as FullSlug)
+  const enHref = lang ? (resolveAlternateSlug(slug, "en", allFiles) ?? ("en/" as FullSlug)) : ("en/" as FullSlug)
 
   return (
     <div class={classNames(displayClass, "lang-switch")}>

@@ -38,15 +38,23 @@ export default (() => {
     )
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
 
-    // hreflang: ko and en are the only two site languages, root ("index") picks between them.
+    // hreflang: ko and en are the only two site languages. The root chooser page ("index")
+    // isn't itself translated - it always points at each language's home page. Everywhere
+    // else, only declare an alternate when a genuine counterpart exists; otherwise a visitor
+    // (or crawler) following hreflang lands on an unrelated page instead of a real translation.
     const slug = fileData.slug ?? ("index" as FullSlug)
     const hreflangLinks =
-      slug === "index" || currentLang(slug)
+      slug === "index"
         ? (["ko", "en"] as const).map((lang) => ({
             lang,
-            href: joinSegments(url.toString(), resolveAlternateSlug(slug, lang, allFiles)),
+            href: joinSegments(url.toString(), `${lang}/` as FullSlug),
           }))
-        : []
+        : currentLang(slug)
+          ? (["ko", "en"] as const)
+              .map((lang) => ({ lang, href: resolveAlternateSlug(slug, lang, allFiles) }))
+              .filter((l): l is { lang: "ko" | "en"; href: FullSlug } => l.href !== undefined)
+              .map((l) => ({ lang: l.lang, href: joinSegments(url.toString(), l.href) }))
+          : []
 
     return (
       <head>

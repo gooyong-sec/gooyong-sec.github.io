@@ -9,11 +9,11 @@ SshCurity is a security engineering blog: application security testing, OSCP/Act
 
 ## Tracks
 
-- [[모의해킹 기초/index|0. Pentesting Basics]]
-- [[웹취약점/index|1. Web Vulnerabilities]]
-- [[시큐어코딩/index|2. Secure Coding]]
-- [[모바일취약점/index|3. Mobile Security]]
-- [[클라우드인프라/index|4. Cloud & Infra Security]]
-- [[OSCP/index|5. OSCP · Offensive Security]]
-- [[LLM/index|6. LLM · AI Security]]
-- [[도구/index|7. Tools & Automation]]
+- [0. Pentesting Basics](/en/모의해킹-기초/)
+- [1. Web Vulnerabilities](/en/웹취약점/)
+- [2. Secure Coding](/en/시큐어코딩/)
+- [3. Mobile Security](/en/모바일취약점/)
+- [4. Cloud & Infra Security](/en/클라우드인프라/)
+- [5. OSCP · Offensive Security](/en/OSCP/)
+- [6. LLM · AI Security](/en/LLM/)
+- [7. Tools & Automation](/en/도구/)

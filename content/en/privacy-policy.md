@@ -9,6 +9,16 @@ Last updated: 2026-12-17
 
 SshCurity is a statically generated blog hosted on GitHub Pages. There is no login, no comment accounts, and no server-side database. This site currently **does not use any analytics or advertising.**
 
+## Third-party resources (fonts, scripts)
+
+To display pages, this site loads files directly from the third-party services below. Your browser sends these requests directly to those services, which means your IP address and browser information may be disclosed to them in the process. This site itself does not collect or store that data.
+
+- **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) — body and heading fonts
+- **jsDelivr** (`cdn.jsdelivr.net`) — the Korean code font (D2Coding) and math rendering (KaTeX) styles
+- **cdnjs** (`cdnjs.cloudflare.com`) — the Mermaid diagram rendering script (loaded only on pages that contain a diagram)
+
+See each provider's own privacy policy for details on how they handle this data.
+
 ## If Google AdSense is enabled in the future
 
 This site may add a third-party advertising service such as Google AdSense. If and when that happens:

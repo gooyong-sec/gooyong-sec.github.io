@@ -12,9 +12,11 @@ title: SshCurity
 </div>
 
 <script>
-  // ponytail: naive accept-language check, good enough for a two-language chooser
+  // Default everyone to /ko/ for now: the English site is a structural skeleton only
+  // (translation is phase 2), so auto-redirecting by browser language would send
+  // English readers to mostly "translation pending" stub pages. Visitors who want the
+  // skeleton anyway can still use the "Continue in English" link above.
   if (!location.search.includes("nolang")) {
-    const preferEnglish = (navigator.language || "").toLowerCase().startsWith("en")
-    location.replace(preferEnglish ? "/en/" : "/ko/")
+    location.replace("/ko/")
   }
 </script>

@@ -8,7 +8,7 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "gooyong-sec",
+    pageTitle: "SshCurity",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,

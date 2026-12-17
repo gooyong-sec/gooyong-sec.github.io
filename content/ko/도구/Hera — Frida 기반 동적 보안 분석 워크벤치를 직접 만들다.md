@@ -71,14 +71,14 @@ TARGET Start
 - **세션키·시퀀스 재현 불필요**: 소켓(와이어) 레벨이 아니라 암호화 함수 호출 지점을 잡기 때문에 복잡한 키 교환이나 시퀀스 번호, 프레이밍을 역공학으로 재구현할 필요가 없습니다.
 - **In-place 평문 치환**: 메모리상의 평문만 바꿔치기하면, 이후 암호화와 패킷 전송은 앱 본래의 로직이 알아서 처리합니다.
 
-![Hera TARGET 워크스페이스 — 프로세스 선택과 후킹 규칙 설정 화면](/도구/images/hera-target.png)
+![Hera TARGET 워크스페이스 — 프로세스 선택과 후킹 규칙 설정 화면](/ko/도구/images/hera-target.png)
 
-![Hera Trace 워크스페이스 — Frida 후킹으로 잡힌 실시간 이벤트 스트림](/도구/images/hera-trace.png)
+![Hera Trace 워크스페이스 — Frida 후킹으로 잡힌 실시간 이벤트 스트림](/ko/도구/images/hera-trace.png)
 
 ### 커스텀 프로토콜 진단의 구원투수: TCP Repeater와 Length-prefix 자동 재계산
 TCP Repeater는 raw 소켓으로 직접 송수신하면서 **length-prefix 필드를 자동으로 다시 계산**해줍니다. 바이트 하나만 늘어나도 전체 길이 필드가 깨져 서버가 연결을 끊어버리는 커스텀 바이너리 프로토콜에서, 매번 손으로 16진수 계산기를 두드리던 고통을 없애줍니다.
 
-![Hera TCP Repeater — hex 편집과 length-prefix 자동 재계산, 원본 대비 diff](/도구/images/hera-tcp-repeater.png)
+![Hera TCP Repeater — hex 편집과 length-prefix 자동 재계산, 원본 대비 diff](/ko/도구/images/hera-tcp-repeater.png)
 
 ---
 
@@ -90,7 +90,7 @@ TCP Repeater는 raw 소켓으로 직접 송수신하면서 **length-prefix 필�
 - Claude 같은 AI 클라이언트가 현재 어떤 함수가 후킹됐는지, Trace 테이블에 어떤 평문 버퍼가 찍혔는지를 직접 조회하고 분석을 보조합니다.
 - [[취약점 진단 툴에 MCP 붙이기 — Ghidra · Burp · jadx를 Claude에 연동하기]]에서 다룬 **"AI가 진단 도구를 직접 부리는"** 패턴을 자체 제작 도구에 그대로 내장한 결과입니다.
 
-![Hera MCP 워크스페이스 — AI 에이전트 연동 상태 화면](/도구/images/hera-mcp.png)
+![Hera MCP 워크스페이스 — AI 에이전트 연동 상태 화면](/ko/도구/images/hera-mcp.png)
 
 ---
 

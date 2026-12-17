@@ -123,7 +123,7 @@ claude mcp add ghidra -- python C:/path/to/bridge_mcp_ghidra.py
 
 Burp는 PortSwigger가 직접 만든 공식 BApp으로 **"MCP Server"** 익스텐션을 제공하므로 세 도구 중 설치가 가장 간단합니다.
 
-![Burp BApp Store의 MCP Server 익스텐션](/도구/images/burp-mcp.png)
+![Burp BApp Store의 MCP Server 익스텐션](/ko/도구/images/burp-mcp.png)
 
 ### 단계별 설치 및 주요 기능
 1. Burp Suite에서 `Extensions → BApp Store`로 이동합니다.

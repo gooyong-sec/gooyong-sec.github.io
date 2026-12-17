@@ -17,7 +17,7 @@ OSCP는 익스플로잇만 성공한다고 끝이 아닙니다. 시험 종료 �
 
 [SysReptor](https://docs.sysreptor.com/)는 펜테스트 리포트 작성에 특화된 오픈소스 플랫폼입니다. 마크다운으로 내용을 쓰면 HTML 디자인을 거쳐 PDF로 렌더링되는 구조라, **OffSec이 제공하는 공식 리포트 양식을 그대로 가져와 내용만 채우면 됩니다.** 셀프 호스팅으로 직접 구축한 과정과 OSCP 리포트 작성 실전 워크플로우를 정리합니다.
 
-![SysReptor에서 OffSec 양식으로 렌더링한 OSCP+ Exam Report PDF 표지](/OSCP/images/sysreptor-pdf.png)
+![SysReptor에서 OffSec 양식으로 렌더링한 OSCP+ Exam Report PDF 표지](/ko/OSCP/images/sysreptor-pdf.png)
 
 내용만 채우면 이렇게 OffSec 공식 양식에 맞춘 PDF 표지부터 본문까지 한 번에 떨어집니다. 위 화면이 이 글에서 만들 최종 결과물입니다.
 
@@ -103,7 +103,7 @@ bash <(curl -s https://docs.sysreptor.com/install.sh)
 
 로그인하면 아래와 같은 프로젝트 목록 화면이 보입니다. 좌측에 `Projects` · `Templates` · `Designs` · `Notes`, 그리고 `Administration`(`Users` · `Settings` · `License`) 메뉴가 깔끔하게 정리되어 있습니다.
 
-![SysReptor Community Edition 로그인 후 프로젝트 목록 화면](/OSCP/images/sysreptor-projects.png)
+![SysReptor Community Edition 로그인 후 프로젝트 목록 화면](/ko/OSCP/images/sysreptor-projects.png)
 
 *(참고: 설치 과정에서 초기 관리자 계정이 생성되며, 추후 계정을 더 만들려면 `cd sysreptor/deploy && docker compose run --rm app python3 manage.py createsuperuser`를 실행하면 됩니다.)*
 
@@ -136,7 +136,7 @@ curl -s "$url" | docker compose exec --no-TTY app python3 manage.py importdemoda
 3. **스크린샷 드래그 앤 드롭 첨부**: 클립보드에 복사한 캡처 이미지를 에디터에 바로 붙여넣거나(`Ctrl+V`) 드래그 앤 드롭하면 자동 업로드 및 마크다운 링크 삽입 완료
 4. **원클릭 PDF 렌더링**: 상단의 `Preview` / `Publish` 버튼 하나로 제출 규격에 맞춘 최종 PDF 생성
 
-![OffSec OSCP+ Exam Report 디자인으로 타깃별 침투 과정을 마크다운으로 작성하는 SysReptor 화면](/OSCP/images/sysreptor-editor.png)
+![OffSec OSCP+ Exam Report 디자인으로 타깃별 침투 과정을 마크다운으로 작성하는 SysReptor 화면](/ko/OSCP/images/sysreptor-editor.png)
 
 위 화면처럼 왼쪽에 OSCP 양식의 섹션(`Student`, `High-Level Summary`, `Methodologies`, `Appendix`)과 타깃별 항목이 잡혀 있고, 가운데 마크다운 에디터에서 포트 스캔·열거·초기 침투를 적어 내려가면 됩니다. `Write` / `Split` / `Preview` 탭으로 작성과 동시에 PDF 조판 결과를 바로 확인할 수 있습니다.
 

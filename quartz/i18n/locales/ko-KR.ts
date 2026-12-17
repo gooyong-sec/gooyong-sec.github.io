@@ -26,8 +26,8 @@ export default {
       noBacklinksFound: "백링크가 없습니다.",
     },
     themeToggle: {
-      lightMode: "라이트 모드",
-      darkMode: "다크 모드",
+      lightMode: "화이트 모던 테크 테마",
+      darkMode: "다크 엔지니어 테마",
     },
     readerMode: {
       title: "리더 모드",

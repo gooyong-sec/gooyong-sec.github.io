@@ -30,6 +30,8 @@ jobs:
         run: npx quartz build
       - name: Copy robots.txt
         run: cp robots.txt public/robots.txt
+      - name: Copy ads.txt
+        run: cp ads.txt public/ads.txt
       - name: Build security-issues page from source
         run: node "보안이슈/build.mjs"
       - name: Copy security-issues static page

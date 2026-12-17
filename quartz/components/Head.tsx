@@ -5,12 +5,14 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { CustomOgImagesEmitterName } from "../plugins/emitters/ogImage"
+import { currentLang, resolveAlternateSlug } from "../util/i18nRouting"
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
     fileData,
     externalResources,
     ctx,
+    allFiles,
   }: QuartzComponentProps) => {
     const titleSuffix = cfg.pageTitleSuffix ?? ""
     const title =
@@ -35,6 +37,16 @@ export default (() => {
       (e) => e.name === CustomOgImagesEmitterName,
     )
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
+
+    // hreflang: ko and en are the only two site languages, root ("index") picks between them.
+    const slug = fileData.slug ?? ("index" as FullSlug)
+    const hreflangLinks =
+      slug === "index" || currentLang(slug)
+        ? (["ko", "en"] as const).map((lang) => ({
+            lang,
+            href: joinSegments(url.toString(), resolveAlternateSlug(slug, lang, allFiles)),
+          }))
+        : []
 
     return (
       <head>
@@ -81,6 +93,17 @@ export default (() => {
             <link rel="canonical" href={socialUrl} />
             <meta property="twitter:url" content={socialUrl}></meta>
           </>
+        )}
+
+        {hreflangLinks.map(({ lang, href }) => (
+          <link rel="alternate" hreflang={lang} href={href} />
+        ))}
+        {hreflangLinks.length > 0 && (
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={hreflangLinks.find((l) => l.lang === "ko")?.href}
+          />
         )}
 
         <link rel="icon" href={iconPath} />

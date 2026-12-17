@@ -1,32 +1,26 @@
 .darkmode {
   cursor: pointer;
-  padding: 0;
   position: relative;
   background: none;
   border: none;
-  height: 32px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   margin: 0;
-  text-align: inherit;
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding-left: 24px;
+  justify-content: center;
+  transition: background-color 0.15s ease;
 
-  & svg {
-    position: absolute;
-    left: 0;
-    width: 20px;
-    height: 20px;
-    top: calc(50% - 10px);
-    fill: var(--darkgray);
-    transition: opacity 0.1s ease;
+  &:hover {
+    background-color: var(--highlight);
   }
 
-  & .darkmode-label {
-    font-size: 0.8rem;
-    color: var(--darkgray);
-    white-space: nowrap;
+  & svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--darkgray);
   }
 }
 
@@ -45,12 +39,6 @@
   & > .nightIcon {
     display: inline;
   }
-  & > .day-label {
-    display: none;
-  }
-  & > .night-label {
-    display: inline;
-  }
 }
 
 :root .darkmode {
@@ -58,12 +46,6 @@
     display: inline;
   }
   & > .nightIcon {
-    display: none;
-  }
-  & > .day-label {
-    display: inline;
-  }
-  & > .night-label {
     display: none;
   }
 }

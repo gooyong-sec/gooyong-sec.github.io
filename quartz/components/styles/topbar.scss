@@ -1,0 +1,64 @@
+:root {
+  --topbar-height: 3.25rem;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: var(--topbar-height);
+  padding-inline: 1rem;
+  background-color: var(--light);
+  border-bottom: 1px solid var(--lightgray);
+}
+
+.topbar-logo {
+  font-family: var(--titleFont);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  color: var(--dark);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-logo:hover {
+  color: var(--secondary);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+// Push the whole page down below the fixed bar, and keep the sticky
+// sidebars (desktop/tablet) from tucking in behind it.
+body {
+  padding-top: var(--topbar-height);
+}
+
+@media all and (min-width: 801px) {
+  .page > #quartz-body .sidebar {
+    top: var(--topbar-height);
+    height: calc(100vh - var(--topbar-height));
+  }
+}
+
+@media all and (max-width: 800px) {
+  // the mobile explorer bar re-enables position:sticky with top:0 inherited
+  // from the desktop rule — offset it so it docks under the topbar instead
+  // of behind it.
+  .page > #quartz-body .sidebar.left:has(.explorer) {
+    top: var(--topbar-height);
+  }
+}

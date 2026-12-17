@@ -15,7 +15,8 @@ SshCurity는 정적으로 생성되어 GitHub Pages에서 호스팅되는 블로
 
 - **Google Fonts**(`fonts.googleapis.com`, `fonts.gstatic.com`) — 본문·제목 글꼴
 - **jsDelivr**(`cdn.jsdelivr.net`) — 한글 코드 글꼴(D2Coding), 수식 표시(KaTeX) 스타일
-- **cdnjs**(`cdnjs.cloudflare.com`) — Mermaid 다이어그램 렌더링 스크립트(글에 다이어그램이 있을 때만 로드)
+
+Mermaid 다이어그램 렌더링 스크립트는 이 사이트 자체에서 제공합니다(제3자 서버 요청 없음).
 
 각 서비스의 개인정보 처리 방침은 해당 서비스 제공자의 문서를 참고하세요.
 

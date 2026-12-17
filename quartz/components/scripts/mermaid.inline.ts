@@ -214,10 +214,9 @@ function tintSemantic(svg: SVGElement, bg: string) {
   }
 }
 
-// mermaid.esm.min.mjs is fetched from a CDN at runtime (every visitor's browser makes this
-// request); that fetch itself, or the CDN being briefly slow/unreachable, is the only thing
-// that can make a diagram fail to render. Show a clear notice instead of leaving raw diagram
-// source text on the page when that happens.
+// mermaid is vendored under /static/vendor/mermaid/ and loaded same-origin, but the fetch can
+// still fail (e.g. a broken deploy, an ad/script blocker). Show a clear notice instead of
+// leaving raw diagram source text on the page when that happens.
 function showMermaidLoadError(nodes: NodeListOf<HTMLElement>) {
   for (const node of nodes) {
     const pre = node.parentElement as HTMLPreElement
@@ -225,16 +224,18 @@ function showMermaidLoadError(nodes: NodeListOf<HTMLElement>) {
     const notice = document.createElement("div")
     notice.className = "mermaid-load-error"
     notice.textContent =
-      "⚠️ 다이어그램을 불러오지 못했습니다 (외부 스크립트 로드 실패). 아래는 원본 다이어그램 코드입니다."
+      "⚠️ 다이어그램을 불러오지 못했습니다 (렌더링 스크립트 로드 실패). 아래는 원본 다이어그램 코드입니다."
     pre.before(notice)
   }
 }
 
-// A stalled/offline CDN fetch otherwise leaves the dynamic import pending forever, so nothing
-// ever shows the fallback notice - race it against a bounded wait instead.
+// mermaid is loaded from this site's own /static/vendor/mermaid/ (vendored, same-origin - no
+// cdnjs.cloudflare.com dependency) instead of a CDN, but a stalled fetch (e.g. a flaky
+// connection) can still leave the dynamic import pending forever, so nothing ever shows the
+// fallback notice - race it against a bounded wait instead.
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error(`mermaid: CDN import timed out after ${ms}ms`)), ms)
+    const timer = setTimeout(() => reject(new Error(`mermaid: import timed out after ${ms}ms`)), ms)
     promise.then(
       (v) => {
         clearTimeout(timer)
@@ -257,16 +258,20 @@ document.addEventListener("nav", async () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let mermaid: any
   try {
+    // Built through a non-literal expression on purpose: the site's esbuild step bundles this
+    // script and would otherwise try to resolve a literal import() path against the filesystem
+    // at build time (and fail, since this path only exists once copied into public/). Keeping
+    // it as a runtime-computed string leaves the dynamic import alone for the browser to
+    // resolve against the page's own origin instead.
+    const mermaidModuleUrl = new URL("/static/vendor/mermaid/mermaid.esm.min.mjs", location.origin)
+      .href
     mermaidImport ||= await withTimeout(
-      import(
-        // @ts-ignore
-        "https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs"
-      ),
+      import(/* @vite-ignore */ /* webpackIgnore: true */ mermaidModuleUrl),
       9000,
     )
     mermaid = mermaidImport.default
   } catch (err) {
-    console.error("mermaid: failed to load from CDN", err)
+    console.error("mermaid: failed to load", err)
     showMermaidLoadError(nodes)
     return
   }

@@ -15,7 +15,8 @@ To display pages, this site loads files directly from the third-party services b
 
 - **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) — body and heading fonts
 - **jsDelivr** (`cdn.jsdelivr.net`) — the Korean code font (D2Coding) and math rendering (KaTeX) styles
-- **cdnjs** (`cdnjs.cloudflare.com`) — the Mermaid diagram rendering script (loaded only on pages that contain a diagram)
+
+The Mermaid diagram rendering script is served by this site itself (no third-party request).
 
 See each provider's own privacy policy for details on how they handle this data.
 

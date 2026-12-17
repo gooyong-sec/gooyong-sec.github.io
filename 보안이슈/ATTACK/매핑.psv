@@ -1086,3 +1086,17 @@ D20261216-saltware-fitcloud-aws|TA0009|T1213|확인|솔트웨어 공지 확인: 
 D20261216-iiac-security-erp-ransomware|TA0040|T1486|확인|인천국제공항보안 공지 확인: 더존비즈온 클라우드센터 위탁 운영 ERP 애플리케이션 서버 랜섬웨어 감염
 D20261216-artbox-poom-46k|TA0009|T1213|확인|아트박스 안내 확인: WAF 보안 필터 우회 접근으로 온라인몰 품(POOM) 회원 약 4만 6,000명의 개인정보 및 해시 비밀번호 유출
 D20261216-snowpeak-gmp-api|TA0009|T1213|추정|스노우피크 안내문 기준: 비정상 회원 검색 API 7,313건 호출로 일부 멤버십·주문 데이터가 외부 응답으로 전송된 정황(실제 반출·피해 인원 조사 중)
+D20261217-cisco-asa-ftd-cve-131524|TA0001|T1190|확인|Cisco PSIRT·CISA KEV 확인: 인터넷 노출 Cisco ASA·FTD VPN 웹서버 힙 버퍼 오버플로 취약점(CVE-2026-131524, CVSS 10.0) 11월 야생 악용
+D20261217-fortiweb-cve-142383|TA0001|T1190|확인|CISA KEV·FortiGuard 확인: Fortinet FortiWeb 경로 탐색 기반 비인증 관리자 인증 우회 취약점(CVE-2026-142383, CVSS 9.8) 야생 악용
+D20261217-redis-github-cicd-breach|TA0001|T1078|확인|Redis 공식 공지 확인: 탈취한 테스트 결과 관리 서비스 접근 키와 엔지니어 2명의 GitHub 토큰을 이용해 내부 서비스·저장소 접근
+D20261217-redis-github-cicd-breach|TA0006|T1552|확인|Redis 공식 공지 확인: 테스트 결과 관리 서비스 저장 자격 증명 열람 및 악성 GitHub Actions 워크플로로 내부 시크릿 탈취
+D20261217-redis-github-cicd-breach|TA0002|T1677|확인|Redis 공식 공지 확인: 탈취한 GitHub 토큰으로 공개·내부 저장소에 악성 GitHub Actions 워크플로를 주입·실행(Poisoned Pipeline Execution)
+D20261217-redis-github-cicd-breach|TA0001|T1195.001|후보|Redis 공지·보안업체 분석 기준: 공개·내부 개발 저장소 워크플로 변조 및 패키지 서명 환경 접근(공식 패키지·컨테이너 변조는 미확인으로 후보 매핑)
+D20261217-redis-github-cicd-breach|TA0009|T1213|확인|Redis 공식 공지 확인: 제3자 호스팅 Redis 관리 저장소에서 엔트리급 고객 DB 26곳의 백업 데이터 8.4MB 반출
+D20261217-cisa-kev-22-bod2604|TA0001|T1190|확인|CISA KEV 2026.12.16 확인: SAP NetWeaver(CVE-2026-120017)·Windows http.sys·Veeam·F5 BIG-IP·Next.js·Argo CD·Apache·Zyxel 등 다수 서버·웹 취약점 동시 야생 악용
+D20261217-getsmart-cloud-key-breach|TA0001|T1078|확인|겟스마트 공지 확인: 외부 클라우드 관리 서비스에서 유출된 클라우드 접근 키를 악용해 침입
+D20261217-getsmart-cloud-key-breach|TA0001|T1199|확인|겟스마트 공지 확인: 외부 클라우드 관리 서비스 침해가 고객사 기업 교육 플랫폼 관리자 사이트 침입으로 연쇄 확산
+D20261217-getsmart-cloud-key-breach|TA0009|T1213|확인|겟스마트 공지 확인: 약 11시간 동안 관리자 사이트에서 회원 개인정보·기업 내부 인사정보·학습 기록·일부 비밀번호 암호값 다운로드
+D20261217-smilegate-internal-breach|TA0009|T1213|확인|스마일게이트 안내문 확인: 내부 시스템 비인가 접근 후 일부 이용자의 이메일 주소·회원번호 조회·유출
+D20261217-menuit-hyosungfms-cascade|TA0001|T1199|확인|메뉴잇 공지 확인: 결제 위탁사 효성에프엠에스 침해사고가 고객사 테이블오더 서비스(메뉴잇)의 고객정보 유출로 연쇄 확산
+D20261217-menuit-hyosungfms-cascade|TA0009|T1213|확인|메뉴잇 공지 확인: 위탁사 시스템에서 자동이체·정기결제 고객 성명·전화번호·일부 이메일/주소·마스킹 계좌/카드번호 유출

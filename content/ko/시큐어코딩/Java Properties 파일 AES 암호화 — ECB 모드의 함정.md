@@ -287,7 +287,7 @@ public class AESGcmPropertyCrypto {
    - *⚠️ 절대 주의*: **같은 대칭키에서 동일한 IV(Nonce)를 두 번 재사용(Nonce Reuse)하면 GCM의 기밀성과 인증키가 수학적으로 완전히 깨집니다.** 따라서 고정된 상수 IV를 쓰지 말고 반드시 매 암호화마다 `SecureRandom`으로 새로 생성해 암호문 앞에 붙여 저장해야 합니다.
 3. **키의 코드 외부 분리 (External Key Management)**:
    - 대칭키는 소스코드나 Git 저장소에서 완전히 제거하고, **AWS KMS / GCP KMS / Azure Key Vault, HashiCorp Vault, Kubernetes Secrets, 또는 OS/런타임 환경변수**를 통해 실행 시점에 메모리에만 주입되도록 설계합니다.
-   -這樣 하면 설령 공격자가 `.jar` 파일이나 Git 소스코드를 탈취해 디컴파일하더라도 키가 없으므로 `encrypted.properties`를 복호화할 수 없습니다.
+   - 이렇게 하면 설령 공격자가 `.jar` 파일이나 Git 소스코드를 탈취해 디컴파일하더라도 키가 없으므로 `encrypted.properties`를 복호화할 수 없습니다.
 4. **더 근본적인 아키텍처 대안 (배포 파일에서 비밀 제거)**:
    - 가능하다면 민감한 설정값(DB 비밀번호, API 키)을 애초에 애플리케이션 빌드 산출물(`properties` 파일)에 담아 배포하지 말고, 컨테이너 오케스트레이터나 클라우드 시크릿 매니저에서 실행 환경으로 직접 주입하는 구조가 가장 안전합니다.
 

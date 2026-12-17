@@ -1,6 +1,7 @@
 import { QuartzEmitterPlugin } from "../types"
 import { QuartzComponentProps } from "../../components/types"
 import BodyConstructor from "../../components/Body"
+import TopBarConstructor from "../../components/TopBar"
 import { pageResources, renderPage } from "../../components/renderPage"
 import { FullPageLayout } from "../../cfg"
 import { FullSlug } from "../../util/path"
@@ -21,11 +22,12 @@ export const NotFoundPage: QuartzEmitterPlugin = () => {
 
   const { head: Head, pageBody, footer: Footer } = opts
   const Body = BodyConstructor()
+  const TopBar = TopBarConstructor()
 
   return {
     name: "404Page",
     getQuartzComponents() {
-      return [Head, Body, pageBody, Footer]
+      return [Head, Body, TopBar, pageBody, Footer]
     },
     async *emit(ctx, _content, resources) {
       const cfg = ctx.cfg.configuration

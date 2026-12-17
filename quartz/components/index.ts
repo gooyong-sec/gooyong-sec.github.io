@@ -28,6 +28,7 @@ import CvePocLink from "./CvePocLink"
 import PageNavigation from "./PageNavigation"
 import LanguageSwitch from "./LanguageSwitch"
 import SidebarTags from "./SidebarTags"
+import TopBar from "./TopBar"
 
 export {
   ArticleTitle,
@@ -60,4 +61,5 @@ export {
   PageNavigation,
   LanguageSwitch,
   SidebarTags,
+  TopBar,
 }

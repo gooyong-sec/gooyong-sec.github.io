@@ -1,6 +1,7 @@
 import { FullSlug, resolveRelative } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
+import { currentLang } from "../util/i18nRouting"
 
 interface Options {
   title?: string
@@ -28,9 +29,12 @@ export default ((userOpts?: Partial<Options>) => {
 
     if (topTags.length === 0) return null
 
+    const lang = fileData.slug ? currentLang(fileData.slug) : undefined
+    const defaultTitle = lang === "en" ? "Top Tags" : "주요 태그"
+
     return (
       <div class={classNames(displayClass, "sidebar-tags")}>
-        <h3>{opts.title ?? "주요 태그"}</h3>
+        <h3>{opts.title ?? defaultTitle}</h3>
         <ul class="sidebar-tags-list">
           {topTags.map(([tag, count]) => {
             const linkDest = resolveRelative(fileData.slug!, `tags/${tag}` as FullSlug)

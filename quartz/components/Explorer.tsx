@@ -8,7 +8,7 @@ import { i18n } from "../i18n"
 import { FileTrieNode } from "../util/fileTrie"
 import OverflowListFactory from "./OverflowList"
 import { concatenateResources } from "../util/resources"
-import { currentLang } from "../util/i18nRouting"
+import { currentLang, pageLocale } from "../util/i18nRouting"
 
 type OrderEntries = "sort" | "filter" | "map"
 
@@ -115,7 +115,7 @@ export default ((userOpts?: Partial<Options>) => {
           data-mobile={false}
           aria-expanded={true}
         >
-          <h2>{opts.title ?? i18n(cfg.locale).components.explorer.title}</h2>
+          <h2>{opts.title ?? i18n(pageLocale(lang, cfg.locale)).components.explorer.title}</h2>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="14"

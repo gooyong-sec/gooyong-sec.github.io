@@ -1,14 +1,16 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
+import { currentLang } from "../util/i18nRouting"
 
-const SecurityIssuesLink: QuartzComponent = ({ displayClass }: QuartzComponentProps) => {
+const SecurityIssuesLink: QuartzComponent = ({ displayClass, fileData }: QuartzComponentProps) => {
+  const lang = fileData.slug ? currentLang(fileData.slug) : undefined
   return (
     <a
       href="/security-issues/"
       data-router-ignore
       class={classNames(displayClass, "security-issues-link")}
     >
-      보안 이슈 · ATT&amp;CK 정리
+      {lang === "en" ? "Security Issues · ATT&CK Index" : "보안 이슈 · ATT&CK 정리"}
     </a>
   )
 }

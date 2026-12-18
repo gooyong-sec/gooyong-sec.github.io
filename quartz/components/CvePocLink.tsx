@@ -1,14 +1,16 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
+import { currentLang } from "../util/i18nRouting"
 
-const CvePocLink: QuartzComponent = ({ displayClass }: QuartzComponentProps) => {
+const CvePocLink: QuartzComponent = ({ displayClass, fileData }: QuartzComponentProps) => {
+  const lang = fileData.slug ? currentLang(fileData.slug) : undefined
   return (
     <a
       href="/CVE-PoC/"
       data-router-ignore
       class={classNames(displayClass, "cve-poc-link")}
     >
-      CVE · PoC 트래커
+      {lang === "en" ? "CVE · PoC Tracker" : "CVE · PoC 트래커"}
     </a>
   )
 }

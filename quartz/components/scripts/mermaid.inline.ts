@@ -255,9 +255,11 @@ function showMermaidLoadError(nodes: NodeListOf<HTMLElement>) {
 }
 
 // mermaid is loaded from this site's own /static/vendor/mermaid/ (vendored, same-origin - no
-// cdnjs.cloudflare.com dependency) instead of a CDN, but a stalled fetch (e.g. a flaky
-// connection) can still leave the dynamic import pending forever, so nothing ever shows the
-// fallback notice - race it against a bounded wait instead.
+// cdnjs.cloudflare.com dependency) instead of a CDN, and bundled into one file (see
+// docs/vendoring-mermaid.md) instead of upstream's 65-file chunked ESM build, since a cold
+// cache otherwise had to round-trip all 65 files before this import() resolved. A stalled
+// fetch (e.g. a flaky connection) can still leave the dynamic import pending forever, so
+// nothing ever shows the fallback notice - race it against a bounded wait instead.
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error(`mermaid: import timed out after ${ms}ms`)), ms)
@@ -301,9 +303,13 @@ document.addEventListener("nav", async () => {
     return
   }
 
+  // textContent, not innerText: innerText reflects rendered layout, so it reads back empty
+  // for a diagram sitting inside a collapsed <details> (display:none has no rendered text) -
+  // themechange's re-render below would then overwrite the node with that empty string and
+  // fail to re-parse it. textContent returns the real source regardless of visibility.
   const textMapping: WeakMap<HTMLElement, string> = new WeakMap()
   for (const node of nodes) {
-    textMapping.set(node, node.innerText)
+    textMapping.set(node, node.textContent ?? "")
   }
 
   async function renderMermaid() {

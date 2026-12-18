@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gooyong-sec.github.io/sitemap.xml
+Sitemap: https://sshcurity.github.io/sitemap.xml

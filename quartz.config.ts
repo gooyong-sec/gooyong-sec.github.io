@@ -14,7 +14,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "ko-KR",
-    baseUrl: "gooyong-sec.github.io",
+    baseUrl: "sshcurity.github.io",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
@@ -30,27 +30,43 @@ const config: QuartzConfig = {
       // (darkMode). Both feed Mermaid's runtime theme (mermaid.inline.ts reads
       // these same --light/--dark/--secondary/--tertiary vars), code blocks,
       // callouts and tables, so there is a single source of truth per theme.
+      //
+      // secondary/tertiary are intentionally one muted steel-blue hue, lighter
+      // (tertiary) for hover in dark mode and darker for hover in light mode -
+      // not two different colors - so "accent" never reads as two accents.
+      // Previous neon cyan/green (dark) and brighter blue/teal (light) passed
+      // contrast too, but high chroma at high contrast is what read as
+      // "colorful"; highlight dropped the colored tint for a neutral gray one
+      // for the same reason. See THEME_PALETTES.md for the recomputed ratios.
+      // lightgray (chip/card/table/hr borders) was raised one notch darker/lighter
+      // from its original #e3e7ec/#1c2530 - at ~1.24:1 against the page background
+      // those borders fell far short of WCAG 1.4.11's non-text 3:1, so edges on
+      // chips and cards (SidebarTags, TagList, CvePocLink/SecurityIssuesLink) were
+      // nearly invisible. This only gets partway to 3:1 (~1.6:1): going further
+      // would darken it into a visible gray box around every table and callout
+      // sitewide. It's the improve-without-restyling-everything step the task
+      // asked for, not a full AA/AAA fix.
       colors: {
         lightMode: {
           light: "#ffffff",
-          lightgray: "#e3e7ec",
+          lightgray: "#c7cedb",
           gray: "#636b7d",
           darkgray: "#475065",
           dark: "#1b2330",
-          secondary: "#2457d6",
-          tertiary: "#086890",
-          highlight: "rgba(36, 87, 214, 0.08)",
+          secondary: "#3d5f8f",
+          tertiary: "#2b4468",
+          highlight: "rgba(27, 35, 48, 0.06)",
           textHighlight: "#bfdbfe99",
         },
         darkMode: {
           light: "#0b0f14",
-          lightgray: "#1c2530",
+          lightgray: "#2a3747",
           gray: "#7e8fa3",
           darkgray: "#aab4c0",
           dark: "#e6edf3",
-          secondary: "#35d0ea",
-          tertiary: "#4ade80",
-          highlight: "rgba(53, 208, 234, 0.12)",
+          secondary: "#6f93c0",
+          tertiary: "#8aa9cc",
+          highlight: "rgba(230, 237, 243, 0.08)",
           textHighlight: "#4ade8055",
         },
       },

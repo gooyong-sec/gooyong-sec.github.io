@@ -319,6 +319,36 @@ li.section-li {
   }
 }
 
+// 최근 글 카드: 폴더·태그 목록(section-li)과 같은 카드 외관으로 통일
+li.recent-li {
+  margin-bottom: 0.6rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--secondary);
+    background-color: var(--highlight);
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  & .section > .desc > h3 {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  & .section > .meta {
+    font-size: 0.9rem;
+    color: var(--gray);
+  }
+}
+
 // 왼쪽 사이드바 바로가기 링크 사이 과한 간격 정리 (데스크톱)
 @media (min-width: 801px) {
   .sidebar.left {

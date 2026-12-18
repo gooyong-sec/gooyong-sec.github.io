@@ -66,9 +66,11 @@ export default ((userOpts?: Partial<Options>) => {
 
     // Content is split into separate /ko/ and /en/ trees; only show the tree that
     // matches the current page's language so the other one doesn't show up as a
-    // second, identically-titled root in the tree.
-    const lang = fileData.slug ? currentLang(fileData.slug) : undefined
-    const otherLangSegment = lang === "ko" ? "en" : lang === "en" ? "ko" : undefined
+    // second, identically-titled root in the tree. Pages outside both trees (site
+    // root, tags, 404) have no language of their own; default those to "ko" too,
+    // since every such page ultimately points visitors at the Korean site.
+    const lang = (fileData.slug ? currentLang(fileData.slug) : undefined) ?? "ko"
+    const otherLangSegment = lang === "ko" ? "en" : "ko"
     const filterFnSource = otherLangSegment
       ? `(node) => (${opts.filterFn.toString()})(node) && node.slugSegment !== "${otherLangSegment}"`
       : opts.filterFn.toString()

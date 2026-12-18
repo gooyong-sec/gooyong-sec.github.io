@@ -185,10 +185,26 @@ const cssVars = [
 ] as const
 
 // Mix two #rrggbb colors; t=0 -> a, t=1 -> b. Lets one formula derive tints for light and dark themes.
+// CSS minification can shorten a theme color like #ffffff to #fff, so expand #rgb to #rrggbb
+// first - the bare 4-char form otherwise reads past the string end into NaN (e.g. "#e11aNaN"),
+// which mermaid.initialize() then rejects outright, breaking every diagram in that theme.
 function mix(a: string, b: string, t: number): string {
-  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.trim().slice(i, i + 2), 16))
+  const expand = (h: string) => {
+    const s = h.trim()
+    return s.length === 4 ? "#" + [...s.slice(1)].map((c) => c + c).join("") : s
+  }
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(expand(h).slice(i, i + 2), 16))
   const [x, y] = [p(a), p(b)]
-  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("")
+  return (
+    "#" +
+    x
+      .map((v, i) =>
+        Math.round(v + (y[i] - v) * t)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")
+  )
 }
 
 // Semantic tint by marker emoji in the label: 🚨 risk, 🛡️/✅ safe, ⚠️ caution.
@@ -210,7 +226,11 @@ function tintSemantic(svg: SVGElement, bg: string) {
     const hit = SEMANTIC.find(([re]) => re.test(label))
     if (!hit) continue
     const isCluster = el.classList.contains("cluster")
-    paint(el.querySelectorAll(isCluster ? ":scope > rect" : "rect, polygon, circle, path.basic"), hit[1], isCluster ? 0.06 : 0.14)
+    paint(
+      el.querySelectorAll(isCluster ? ":scope > rect" : "rect, polygon, circle, path.basic"),
+      hit[1],
+      isCluster ? 0.06 : 0.14,
+    )
   }
 }
 

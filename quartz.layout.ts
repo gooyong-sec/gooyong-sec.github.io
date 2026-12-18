@@ -15,9 +15,20 @@ export const sharedPageComponents: SharedLayout = {
         title: "최근 글",
         limit: 5,
         showTags: false,
-        filter: (page) => page.slug !== "index",
+        // Only real Korean articles: drop index/listing pages (folder notes, the
+        // site root, "(translation pending)" EN stubs all end in "/index"), the
+        // privacy policy, and the about page.
+        filter: (page) => {
+          const slug = page.slug ?? ""
+          return (
+            slug.startsWith("ko/") &&
+            !slug.endsWith("/index") &&
+            slug !== "ko/privacy-policy" &&
+            slug !== "ko/about"
+          )
+        },
       }),
-      condition: (page) => page.fileData.slug === "index",
+      condition: (page) => page.fileData.slug === "index" || page.fileData.slug === "ko/index",
     }),
   ],
   footer: Component.Footer({ links: {} }),

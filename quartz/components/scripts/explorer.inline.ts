@@ -195,8 +195,20 @@ async function setupExplorer(currentSlug: FullSlug) {
       }
     }
 
+    // The explorer's own filterFn already drops the other language's subtree, so
+    // after filtering the only folder left at the root is "ko" or "en" itself -
+    // rendering trie.children directly would show a single wrapping folder (named
+    // after that folder's own index page title, e.g. "SshCurity") around all 8
+    // tracks instead of showing them at depth 1. Descend into that language root
+    // for rendering purposes when it's there.
+    const currentLangSegment = currentSlug.startsWith("en/") || currentSlug === "en" ? "en" : "ko"
+    const langRoot = trie.children.find(
+      (child) => child.isFolder && child.slugSegment === currentLangSegment,
+    )
+    const displayRoot = langRoot ?? trie
+
     // Get folder paths for state management
-    const folderPaths = trie.getFolderPaths()
+    const folderPaths = displayRoot.getFolderPaths()
     currentExplorerState = folderPaths.map((path) => {
       const previousState = oldIndex.get(path)
       return {
@@ -211,7 +223,7 @@ async function setupExplorer(currentSlug: FullSlug) {
 
     // Create and insert new content
     const fragment = document.createDocumentFragment()
-    for (const child of trie.children) {
+    for (const child of displayRoot.children) {
       const node = child.isFolder
         ? createFolderNode(currentSlug, child, opts)
         : createFileNode(currentSlug, child)

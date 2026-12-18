@@ -181,6 +181,7 @@ const cssVars = [
   "--highlight",
   "--dark",
   "--darkgray",
+  "--codeBg",
   "--bodyFont",
 ] as const
 
@@ -343,8 +344,18 @@ document.addEventListener("nav", async () => {
     const accent = c["--secondary"].trim()
     const sage = c["--tertiary"].trim()
     const text = c["--dark"].trim()
-    const nodeFill = mix(bg, accent, darkMode ? 0.16 : 0.07)
-    const nodeBorder = mix(bg, accent, darkMode ? 0.6 : 0.45)
+    const darkgray = c["--darkgray"].trim()
+    const lightgray = c["--lightgray"].trim()
+    // The code block behind the diagram (`pre`) uses --codeBg, not --light/--dark -
+    // node fill needs to contrast against *that* canvas, not the page background,
+    // or a near-white/near-black fill lands almost on top of an equally pale/dark
+    // --codeBg and nodes nearly vanish into it. Edge labels do the opposite: blend
+    // toward --codeBg (via the badge border below) instead of standing out as a
+    // stray solid rectangle.
+    const canvasBg = c["--codeBg"].trim()
+    const nodeFill = darkMode ? mix(lightgray, accent, 0.15) : bg
+    const nodeBorder = accent
+    const lineColor = mix(bg, darkgray, 0.85)
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: "loose",
@@ -359,18 +370,18 @@ document.addEventListener("nav", async () => {
         primaryBorderColor: nodeBorder,
         secondaryColor: mix(bg, sage, 0.12),
         tertiaryColor: mix(bg, accent, 0.04),
-        lineColor: mix(bg, c["--darkgray"].trim(), 0.6),
+        lineColor,
         textColor: text,
         clusterBkg: mix(bg, sage, darkMode ? 0.1 : 0.06),
         clusterBorder: mix(bg, sage, 0.5),
         titleColor: mix(text, accent, 0.35),
-        edgeLabelBackground: bg,
+        edgeLabelBackground: canvasBg,
         nodeTextColor: text,
         actorBkg: nodeFill,
         actorBorder: nodeBorder,
         actorTextColor: text,
-        actorLineColor: mix(bg, c["--darkgray"].trim(), 0.35),
-        signalColor: mix(bg, c["--darkgray"].trim(), 0.7),
+        actorLineColor: mix(bg, darkgray, 0.5),
+        signalColor: lineColor,
         signalTextColor: text,
         labelBoxBkgColor: nodeFill,
         labelBoxBorderColor: nodeBorder,
@@ -381,10 +392,13 @@ document.addEventListener("nav", async () => {
         activationBorderColor: nodeBorder,
       },
       flowchart: {
-        padding: 20,
-        nodeSpacing: 40,
-        rankSpacing: 60,
+        padding: 14,
+        nodeSpacing: 32,
+        rankSpacing: 36,
         htmlLabels: true,
+        // Default is 0 - without it, a subgraph's title sits flush against (and
+        // gets visually clipped by) the first node inside it.
+        subGraphTitleMargin: { top: 26, bottom: 10 },
       },
       sequence: {
         boxMargin: 10,

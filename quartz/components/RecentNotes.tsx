@@ -7,6 +7,7 @@ import { Date, getDate } from "./Date"
 import { GlobalConfiguration } from "../cfg"
 import { i18n } from "../i18n"
 import { classNames } from "../util/lang"
+import { currentLang, pageLocale } from "../util/i18nRouting"
 
 interface Options {
   title?: string
@@ -35,6 +36,10 @@ export default ((userOpts?: Partial<Options>) => {
     const opts = { ...defaultOptions(cfg), ...userOpts }
     const pages = allFiles.filter(opts.filter).sort(opts.sort)
     const remaining = Math.max(0, pages.length - opts.limit)
+    // The listed pages may be in a different language than the current page (e.g. /en/'s
+    // "Recent Posts (KO)" surfaces Korean articles pre-translation) - format the date to match
+    // the page the reader is actually on, not the article's own language.
+    const dateLocale = pageLocale(currentLang(fileData.slug ?? ("index" as FullSlug)), cfg.locale)
     return (
       <div class={classNames(displayClass, "recent-notes")}>
         <h3>{opts.title ?? i18n(cfg.locale).components.recentNotes.title}</h3>
@@ -55,7 +60,7 @@ export default ((userOpts?: Partial<Options>) => {
                   </div>
                   {page.dates && (
                     <p class="meta">
-                      <Date date={getDate(cfg, page)!} locale={cfg.locale} />
+                      <Date date={getDate(cfg, page)!} locale={dateLocale} />
                     </p>
                   )}
                   {opts.showTags && (

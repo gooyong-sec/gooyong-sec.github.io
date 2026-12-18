@@ -149,7 +149,7 @@ pre {
   }
 
   .node :is(rect, polygon, circle) {
-    stroke-width: 1.4px !important;
+    stroke-width: 1.5px !important;
   }
 
   .cluster rect {
@@ -163,4 +163,56 @@ pre {
   .edgeLabel {
     font-size: 13px;
   }
+
+  // Thin default edge/arrow strokes read as faint on both themes.
+  path.flowchart-link,
+  .edgePath .path,
+  .messageLine0,
+  .messageLine1 {
+    stroke-width: 1.6px !important;
+  }
+}
+
+// Light mode only: a pure-white node card against the code block's pale-gray
+// canvas (--codeBg) is a subtle tone difference on its own - a soft shadow gives
+// it the "floating card" separation a border alone doesn't. Dark mode skips this
+// (drop shadows read as muddy halos on a dark canvas); the lighter card fill and
+// full-accent border already carry the contrast there.
+:root:not([saved-theme="dark"]) :is(code.mermaid, .mermaid-content) svg .node :is(rect, polygon, circle) {
+  filter: drop-shadow(0 1px 2px rgba(27, 35, 48, 0.12));
+}
+
+// Edge label background (mermaid's own `.labelBkg` rule only sets background-color,
+// via themeVariables.edgeLabelBackground - deliberately close to --codeBg so the
+// label blends into the canvas instead of standing out as a stray rectangle) - add
+// a badge shape on top so a blended-in label still reads as intentional, not a
+// rendering glitch, and doesn't sit flush against the line it's labelling.
+:is(code.mermaid, .mermaid-content) svg .labelBkg {
+  border-radius: 6px;
+  border: 1px solid var(--lightgray);
+  padding: 0.05rem 0.4rem;
+}
+
+// Tall diagrams (e.g. a flowchart whose nested subgraphs stack top-to-bottom
+// despite requesting a horizontal direction) would otherwise force a long scroll
+// before the reader reaches the rest of the article - cap the inline view's
+// height. The cap goes on the *container*, not the svg: constraining the svg's
+// own height (with width:auto) makes the browser shrink width to match via the
+// intrinsic aspect ratio, which crushes text on very tall/narrow diagrams (a
+// 352x1995 diagram capped to 520px tall ends up ~92px wide, text ~3px). Instead
+// the svg keeps its natural size (only shrinking if wider than the column) and
+// the container scrolls vertically, so text stays fully legible; the expand
+// button's modal (.mermaid-content, not code.mermaid) still shows the diagram
+// at full size with pan/zoom.
+code.mermaid {
+  display: block;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+code.mermaid svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
 }

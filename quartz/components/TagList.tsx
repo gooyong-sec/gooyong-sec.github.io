@@ -51,10 +51,17 @@ a.internal.tag-link {
   display: block;
   border-radius: 8px;
   background-color: var(--highlight);
+  border: 1px solid var(--lightgray);
+  color: var(--darkgray);
   padding: 0.2rem 0.4rem;
   margin: 0 0.1rem;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+a.internal.tag-link:hover {
+  color: var(--secondary);
+  border-color: var(--secondary);
 }
 `
 

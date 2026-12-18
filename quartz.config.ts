@@ -30,6 +30,14 @@ const config: QuartzConfig = {
       // (darkMode). Both feed Mermaid's runtime theme (mermaid.inline.ts reads
       // these same --light/--dark/--secondary/--tertiary vars), code blocks,
       // callouts and tables, so there is a single source of truth per theme.
+      //
+      // secondary/tertiary are intentionally one muted steel-blue hue, lighter
+      // (tertiary) for hover in dark mode and darker for hover in light mode -
+      // not two different colors - so "accent" never reads as two accents.
+      // Previous neon cyan/green (dark) and brighter blue/teal (light) passed
+      // contrast too, but high chroma at high contrast is what read as
+      // "colorful"; highlight dropped the colored tint for a neutral gray one
+      // for the same reason. See THEME_PALETTES.md for the recomputed ratios.
       colors: {
         lightMode: {
           light: "#ffffff",
@@ -37,9 +45,9 @@ const config: QuartzConfig = {
           gray: "#636b7d",
           darkgray: "#475065",
           dark: "#1b2330",
-          secondary: "#2457d6",
-          tertiary: "#086890",
-          highlight: "rgba(36, 87, 214, 0.08)",
+          secondary: "#3d5f8f",
+          tertiary: "#2b4468",
+          highlight: "rgba(27, 35, 48, 0.06)",
           textHighlight: "#bfdbfe99",
         },
         darkMode: {
@@ -48,9 +56,9 @@ const config: QuartzConfig = {
           gray: "#7e8fa3",
           darkgray: "#aab4c0",
           dark: "#e6edf3",
-          secondary: "#35d0ea",
-          tertiary: "#4ade80",
-          highlight: "rgba(53, 208, 234, 0.12)",
+          secondary: "#6f93c0",
+          tertiary: "#8aa9cc",
+          highlight: "rgba(230, 237, 243, 0.08)",
           textHighlight: "#4ade8055",
         },
       },

@@ -19,6 +19,16 @@ PageTitle.css = `
   margin: 0;
   font-family: var(--titleFont);
 }
+
+/* Brand wordmark, not a content link: neutral like the top bar's logo
+   (white on dark / charcoal on light), not the accent link color. */
+.page-title a {
+  color: var(--dark);
+}
+
+.page-title a:hover {
+  color: var(--secondary);
+}
 `
 
 export default (() => PageTitle) satisfies QuartzComponentConstructor

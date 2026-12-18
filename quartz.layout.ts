@@ -4,6 +4,11 @@ import { learningOrderSort } from "./quartz/learningOrder"
 
 const explorerSortFn = learningOrderSort
 
+// Home pages (site root + per-language landing pages) show their own hero
+// instead of the generic article header, so breadcrumbs/title/date-and-
+// reading-time would just repeat "SshCurity" and metadata nobody asked for.
+const isHomePage = (slug: string) => slug === "index" || slug === "ko/index" || slug === "en/index"
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -39,10 +44,16 @@ export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
       component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
+      condition: (page) => !isHomePage(page.fileData.slug ?? ""),
     }),
-    Component.ArticleTitle(),
-    Component.ContentMeta(),
+    Component.ConditionalRender({
+      component: Component.ArticleTitle(),
+      condition: (page) => !isHomePage(page.fileData.slug ?? ""),
+    }),
+    Component.ConditionalRender({
+      component: Component.ContentMeta(),
+      condition: (page) => !isHomePage(page.fileData.slug ?? ""),
+    }),
     Component.TagList(),
     Component.MobileOnly(Component.TableOfContents({ layout: "legacy", defaultOpen: false })),
   ],
@@ -71,8 +82,27 @@ export const defaultContentPageLayout: PageLayout = {
 }
 
 // components for pages that display lists of pages  (e.g. tags or folders)
+//
+// The ko/ and en/ language folders have a real content/<lang>/index.md, so
+// FolderPage (not ContentPage) renders their landing page through this
+// layout - the same isHomePage components-to-hide logic as
+// defaultContentPageLayout has to be repeated here or those two pages keep
+// the generic "SshCurity" article-title/breadcrumbs/reading-time header.
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
+  beforeBody: [
+    Component.ConditionalRender({
+      component: Component.Breadcrumbs(),
+      condition: (page) => !isHomePage(page.fileData.slug ?? ""),
+    }),
+    Component.ConditionalRender({
+      component: Component.ArticleTitle(),
+      condition: (page) => !isHomePage(page.fileData.slug ?? ""),
+    }),
+    Component.ConditionalRender({
+      component: Component.ContentMeta(),
+      condition: (page) => !isHomePage(page.fileData.slug ?? ""),
+    }),
+  ],
   left: [
     Component.PageTitle(),
     Component.SecurityIssuesLink(),

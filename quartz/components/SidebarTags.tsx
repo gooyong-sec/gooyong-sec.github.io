@@ -65,8 +65,14 @@ export default ((userOpts?: Partial<Options>) => {
     display: block;
     border-radius: 8px;
     background-color: var(--highlight);
+    border: 1px solid var(--lightgray);
+    color: var(--darkgray) !important;
     padding: 0.15rem 0.4rem;
     font-size: 0.75rem;
+  }
+  .sidebar-tags-list a.tag-link:hover {
+    color: var(--secondary) !important;
+    border-color: var(--secondary);
   }
   .sidebar-tags-list .tag-count {
     color: var(--gray);

@@ -4,6 +4,7 @@ import { Date, getDate } from "./Date"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import { GlobalConfiguration } from "../cfg"
 import { learningOrderSort } from "../learningOrder"
+import { currentLang, pageLocale } from "../util/i18nRouting"
 
 export type SortFn = (f1: QuartzPluginData, f2: QuartzPluginData) => number
 
@@ -78,6 +79,7 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
   if (limit) {
     list = list.slice(0, limit)
   }
+  const locale = pageLocale(fileData.slug ? currentLang(fileData.slug) : undefined, cfg.locale)
 
   return (
     <ul class="section-ul">
@@ -89,7 +91,7 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
           <li class="section-li">
             <div class="section">
               <p class="meta">
-                {page.dates && <Date date={getDate(cfg, page)!} locale={cfg.locale} />}
+                {page.dates && <Date date={getDate(cfg, page)!} locale={locale} />}
               </p>
               <div class="desc">
                 <h3>

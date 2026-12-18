@@ -5,7 +5,7 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { CustomOgImagesEmitterName } from "../plugins/emitters/ogImage"
-import { currentLang, resolveAlternateSlug } from "../util/i18nRouting"
+import { currentLang, pageLocale, resolveAlternateSlug } from "../util/i18nRouting"
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -14,13 +14,13 @@ export default (() => {
     ctx,
     allFiles,
   }: QuartzComponentProps) => {
+    const locale = pageLocale(fileData.slug ? currentLang(fileData.slug) : undefined, cfg.locale)
     const titleSuffix = cfg.pageTitleSuffix ?? ""
-    const title =
-      (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
+    const title = (fileData.frontmatter?.title ?? i18n(locale).propertyDefaults.title) + titleSuffix
     const description =
       fileData.frontmatter?.socialDescription ??
       fileData.frontmatter?.description ??
-      unescapeHTML(fileData.description?.trim() ?? i18n(cfg.locale).propertyDefaults.description)
+      unescapeHTML(fileData.description?.trim() ?? i18n(locale).propertyDefaults.description)
 
     const { css, js, additionalHead } = externalResources
 

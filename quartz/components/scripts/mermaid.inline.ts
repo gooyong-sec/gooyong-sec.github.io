@@ -255,11 +255,18 @@ function showMermaidLoadError(nodes: NodeListOf<HTMLElement>) {
 }
 
 // mermaid is loaded from this site's own /static/vendor/mermaid/ (vendored, same-origin - no
-// cdnjs.cloudflare.com dependency) instead of a CDN, and bundled into one file (see
-// docs/vendoring-mermaid.md) instead of upstream's 65-file chunked ESM build, since a cold
-// cache otherwise had to round-trip all 65 files before this import() resolved. A stalled
-// fetch (e.g. a flaky connection) can still leave the dynamic import pending forever, so
-// nothing ever shows the fallback notice - race it against a bounded wait instead.
+// cdnjs.cloudflare.com dependency) instead of a CDN. This import() only pulls in the entry
+// module and the ~17 files/~500KiB it imports statically (mermaid core, no diagram renderers);
+// mermaid.run() below separately (and without this timeout) dynamically imports just the
+// renderer for whatever diagram type the page actually uses - this site only ever has
+// flowchart/sequenceDiagram diagrams, so that's one more small chunk, not the full ~2.6MiB
+// vendor payload. A single merged bundle was tried instead (one request, no per-type lazy
+// loading) but that forces the whole ~2.6MiB/~740KiB-gzip payload through this same 9s budget,
+// which is *more* likely to time out on a slow link than the many-small-files baseline it was
+// meant to fix (see docs/vendoring-mermaid.md) - esbuild's own code splitting (still vendored
+// as many files) keeps the required-before-render path small instead. A stalled fetch (e.g. a
+// flaky connection) can still leave the dynamic import pending forever, so nothing ever shows
+// the fallback notice - race it against a bounded wait instead.
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error(`mermaid: import timed out after ${ms}ms`)), ms)

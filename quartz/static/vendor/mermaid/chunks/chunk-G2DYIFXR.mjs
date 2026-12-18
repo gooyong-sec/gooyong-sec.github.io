@@ -1,0 +1,1 @@
+import{a as i}from"./chunk-TAERBNXV.mjs";var p=i(({flowchart:a})=>{let t=a?.subGraphTitleMargin?.top??0,r=a?.subGraphTitleMargin?.bottom??0,o=t+r;return{subGraphTitleTopMargin:t,subGraphTitleBottomMargin:r,subGraphTitleTotalMargin:o}},"getSubGraphTitleMargins");export{p as a};

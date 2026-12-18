@@ -24,6 +24,21 @@ const isSamePage = (url: URL): boolean => {
   return sameOrigin && samePath
 }
 
+// The site root (content/index.md) carries a <noscript><meta http-equiv="refresh">
+// language-redirect fallback. DOMParser (used to parse the fetched page before an
+// SPA morph) has scripting disabled, so per the HTML spec it parses that <noscript>'s
+// contents as real child nodes instead of leaving them as inert text - the morph then
+// inserts a live <meta http-equiv="refresh"> into the current document, which the
+// browser honors immediately, before history.pushState has pointed the address bar
+// at "/". Its relative refresh target then resolves against whatever page the user
+// navigated from (e.g. /ko/OSCP/ -> /ko/OSCP/ko/, a 404). A full browser navigation
+// never hits this path: the root document's own parse has scripting enabled, so the
+// noscript block is correctly skipped. Keeping the root out of the SPA entirely (it's
+// a redirector, not real content - no benefit from a client-side transition) is the
+// one fix that is correct for every link that happens to point there (Home
+// breadcrumbs, the logo, the sidebar's top-level entry), not just the ones found so far.
+const isSiteRoot = (url: URL) => url.pathname === "/" || url.pathname === "/index.html"
+
 const getOpts = ({ target }: Event): { url: URL; scroll?: boolean } | undefined => {
   if (!isElement(target)) return
   if (target.attributes.getNamedItem("target")?.value === "_blank") return
@@ -32,7 +47,9 @@ const getOpts = ({ target }: Event): { url: URL; scroll?: boolean } | undefined 
   if ("routerIgnore" in a.dataset) return
   const { href } = a
   if (!isLocalUrl(href)) return
-  return { url: new URL(href), scroll: "routerNoscroll" in a.dataset ? false : undefined }
+  const url = new URL(href)
+  if (isSiteRoot(url)) return
+  return { url, scroll: "routerNoscroll" in a.dataset ? false : undefined }
 }
 
 function notifyNav(url: FullSlug) {
@@ -132,6 +149,20 @@ async function _navigate(url: URL, isBack: boolean = false) {
 
 async function navigate(url: URL, isBack: boolean = false) {
   if (isNavigating) return
+  // Belt-and-braces alongside the getOpts() check above: that one only covers clicks,
+  // but popstate (browser back/forward) calls navigate() straight from window.location
+  // with no anchor element to inspect, and the graph view's router.go() can target any
+  // slug including the root. Route every caller through the same real-navigation path.
+  if (isSiteRoot(url)) {
+    if (isBack) {
+      // The address bar already points at root by the time popstate fires; a reload
+      // re-parses it as a real document instead of letting _navigate() DOMParser+morph it.
+      window.location.reload()
+    } else {
+      window.location.assign(url)
+    }
+    return
+  }
   isNavigating = true
   try {
     await _navigate(url, isBack)

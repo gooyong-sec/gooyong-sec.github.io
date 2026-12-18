@@ -43,6 +43,10 @@ export const sharedPageComponents: SharedLayout = {
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
+      component: Component.HomeHeading(),
+      condition: (page) => isHomePage(page.fileData.slug ?? ""),
+    }),
+    Component.ConditionalRender({
       component: Component.Breadcrumbs(),
       condition: (page) => !isHomePage(page.fileData.slug ?? ""),
     }),
@@ -90,6 +94,10 @@ export const defaultContentPageLayout: PageLayout = {
 // the generic "SshCurity" article-title/breadcrumbs/reading-time header.
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [
+    Component.ConditionalRender({
+      component: Component.HomeHeading(),
+      condition: (page) => isHomePage(page.fileData.slug ?? ""),
+    }),
     Component.ConditionalRender({
       component: Component.Breadcrumbs(),
       condition: (page) => !isHomePage(page.fileData.slug ?? ""),

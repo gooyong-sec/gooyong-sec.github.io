@@ -1,9 +1,14 @@
 import { learningOrderSort } from "../learningOrder"
 import { resolveRelative, simplifySlug } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
+import { currentLang } from "../util/i18nRouting"
 import style from "./styles/pageNavigation.scss"
 
 const PageNavigation: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
+  const lang = fileData.slug ? currentLang(fileData.slug) : undefined
+  const navLabel = lang === "en" ? "Post navigation" : "글 탐색"
+  const previousLabel = lang === "en" ? "Previous post" : "이전 글"
+  const nextLabel = lang === "en" ? "Next post" : "다음 글"
   const currentSlug = fileData.slug ? simplifySlug(fileData.slug) : undefined
   if (!currentSlug || currentSlug === "index") return null
 
@@ -34,14 +39,14 @@ const PageNavigation: QuartzComponent = ({ fileData, allFiles }: QuartzComponent
   if (!previous && !next) return null
 
   return (
-    <nav class="page-navigation" aria-label="글 탐색">
+    <nav class="page-navigation" aria-label={navLabel}>
       {previous && (
         <a
           class="page-navigation-link previous internal"
           href={resolveRelative(fileData.slug!, previous.slug!)}
-          aria-label={`이전 글: ${previous.frontmatter!.title}`}
+          aria-label={`${previousLabel}: ${previous.frontmatter!.title}`}
         >
-          <span class="page-navigation-direction">← 이전 글</span>
+          <span class="page-navigation-direction">← {previousLabel}</span>
           <span>{previous.frontmatter!.title}</span>
         </a>
       )}
@@ -49,9 +54,9 @@ const PageNavigation: QuartzComponent = ({ fileData, allFiles }: QuartzComponent
         <a
           class="page-navigation-link next internal"
           href={resolveRelative(fileData.slug!, next.slug!)}
-          aria-label={`다음 글: ${next.frontmatter!.title}`}
+          aria-label={`${nextLabel}: ${next.frontmatter!.title}`}
         >
-          <span class="page-navigation-direction">다음 글 →</span>
+          <span class="page-navigation-direction">{nextLabel} →</span>
           <span>{next.frontmatter!.title}</span>
         </a>
       )}

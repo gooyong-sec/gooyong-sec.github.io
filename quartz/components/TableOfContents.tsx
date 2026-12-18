@@ -8,6 +8,7 @@ import script from "./scripts/toc.inline"
 import { i18n } from "../i18n"
 import OverflowListFactory from "./OverflowList"
 import { concatenateResources } from "../util/resources"
+import { currentLang, pageLocale } from "../util/i18nRouting"
 
 interface Options {
   layout: "modern" | "legacy"
@@ -40,7 +41,12 @@ export default ((opts?: Partial<Options>) => {
           aria-controls={id}
           aria-expanded={!fileData.collapseToc}
         >
-          <h3>{i18n(cfg.locale).components.tableOfContents.title}</h3>
+          <h3>
+            {
+              i18n(pageLocale(fileData.slug ? currentLang(fileData.slug) : undefined, cfg.locale))
+                .components.tableOfContents.title
+            }
+          </h3>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -85,7 +91,12 @@ const LegacyTableOfContents: QuartzComponent = ({ fileData, displayClass, cfg }:
         open={opts?.defaultOpen ?? !fileData.collapseToc}
       >
         <summary>
-          <h3>{i18n(cfg.locale).components.tableOfContents.title}</h3>
+          <h3>
+            {
+              i18n(pageLocale(fileData.slug ? currentLang(fileData.slug) : undefined, cfg.locale))
+                .components.tableOfContents.title
+            }
+          </h3>
         </summary>
         <ul>
           {fileData.toc.map((tocEntry) => (

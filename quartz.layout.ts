@@ -9,6 +9,19 @@ const explorerSortFn = learningOrderSort
 // reading-time would just repeat "SshCurity" and metadata nobody asked for.
 const isHomePage = (slug: string) => slug === "index" || slug === "ko/index" || slug === "en/index"
 
+// Only real Korean articles: drop index/listing pages (folder notes, the site root,
+// "(translation pending)" EN stubs all end in "/index"), the privacy policy, and the
+// about page.
+const isRealKoArticle = (page: { slug?: string }) => {
+  const slug = page.slug ?? ""
+  return (
+    slug.startsWith("ko/") &&
+    !slug.endsWith("/index") &&
+    slug !== "ko/privacy-policy" &&
+    slug !== "ko/about"
+  )
+}
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -20,20 +33,21 @@ export const sharedPageComponents: SharedLayout = {
         title: "최근 글",
         limit: 5,
         showTags: false,
-        // Only real Korean articles: drop index/listing pages (folder notes, the
-        // site root, "(translation pending)" EN stubs all end in "/index"), the
-        // privacy policy, and the about page.
-        filter: (page) => {
-          const slug = page.slug ?? ""
-          return (
-            slug.startsWith("ko/") &&
-            !slug.endsWith("/index") &&
-            slug !== "ko/privacy-policy" &&
-            slug !== "ko/about"
-          )
-        },
+        filter: isRealKoArticle,
       }),
       condition: (page) => page.fileData.slug === "index" || page.fileData.slug === "ko/index",
+    }),
+    Component.ConditionalRender({
+      // Translation is phase 2 (content/en/index.md) - no en/ articles exist yet, so
+      // this surfaces the same Korean articles as the ko/ home page's "최근 글" instead
+      // of rendering an empty list.
+      component: Component.RecentNotes({
+        title: "Recent Posts (KO)",
+        limit: 5,
+        showTags: false,
+        filter: isRealKoArticle,
+      }),
+      condition: (page) => page.fileData.slug === "en/index",
     }),
   ],
   footer: Component.Footer({ links: {} }),

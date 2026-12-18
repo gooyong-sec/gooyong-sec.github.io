@@ -43,10 +43,14 @@ LanguageSwitch.css = `
 .lang-switch a {
   color: var(--gray);
   text-decoration: none;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
 }
 .lang-switch a.lang-current {
   color: var(--secondary);
   font-weight: 600;
+  border-color: var(--secondary);
 }
 .lang-switch a:hover {
   color: var(--secondary);

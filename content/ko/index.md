@@ -10,6 +10,9 @@ title: SshCurity
 안녕하세요. 이곳은 4년간의 취약점 진단 실무 경험과 직접 구축한 보안 도구·실습을 바탕으로, 보안 개념을 **원리 → 구조 → 진단 방법 → 방어**까지 정리하는 기술 블로그입니다.  
 글은 AI를 활용해 작성하고 공식 문서와 공개 자료로 교차 검토합니다. 틀리거나 보완할 내용이 있으면 언제든 알려주세요.
 
+<details>
+<summary>🗺️ 전체 학습 경로 지도 보기 (다이어그램)</summary>
+
 ```mermaid
 flowchart LR
     Start["🧭 처음 오셨다면<br/>모의해킹 개념 · RoE · PTES/WSTG 지도"] --> Track{"관심 분야 트랙 선택"}
@@ -21,6 +24,8 @@ flowchart LR
     Track --> T6["🤖 6. LLM·AI 보안<br/>LLM/RAG 기초 → OWASP Top 10 → 14개 진단"]
     Track --> T7["⚙️ 7. 보안 도구·자동화<br/>MCP 연동 · Rea · Hera · AI 교차검증 · 자동화"]
 ```
+
+</details>
 
 ---
 

@@ -4,6 +4,7 @@ import { resolveRelative, simplifySlug } from "../util/path"
 import { i18n } from "../i18n"
 import { classNames } from "../util/lang"
 import OverflowListFactory from "./OverflowList"
+import { currentLang, pageLocale } from "../util/i18nRouting"
 
 interface BacklinksOptions {
   hideWhenEmpty: boolean
@@ -28,9 +29,10 @@ export default ((opts?: Partial<BacklinksOptions>) => {
     if (options.hideWhenEmpty && backlinkFiles.length == 0) {
       return null
     }
+    const locale = pageLocale(fileData.slug ? currentLang(fileData.slug) : undefined, cfg.locale)
     return (
       <div class={classNames(displayClass, "backlinks")}>
-        <h3>{i18n(cfg.locale).components.backlinks.title}</h3>
+        <h3>{i18n(locale).components.backlinks.title}</h3>
         <OverflowList>
           {backlinkFiles.length > 0 ? (
             backlinkFiles.map((f) => (
@@ -41,7 +43,7 @@ export default ((opts?: Partial<BacklinksOptions>) => {
               </li>
             ))
           ) : (
-            <li>{i18n(cfg.locale).components.backlinks.noBacklinksFound}</li>
+            <li>{i18n(locale).components.backlinks.noBacklinksFound}</li>
           )}
         </OverflowList>
       </div>

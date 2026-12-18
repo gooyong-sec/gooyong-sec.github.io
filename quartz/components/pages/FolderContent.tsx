@@ -9,6 +9,7 @@ import { QuartzPluginData } from "../../plugins/vfile"
 import { ComponentChildren } from "preact"
 import { concatenateResources } from "../../util/resources"
 import { trieFromAllFiles } from "../../util/ctx"
+import { currentLang, pageLocale } from "../../util/i18nRouting"
 
 interface FolderContentOptions {
   /**
@@ -108,9 +109,10 @@ export default ((opts?: Partial<FolderContentOptions>) => {
         <div class="page-listing">
           {options.showFolderCount && (
             <p>
-              {i18n(cfg.locale).pages.folderContent.itemsUnderFolder({
-                count: allPagesInFolder.length,
-              })}
+              {i18n(pageLocale(fileData.slug ? currentLang(fileData.slug) : undefined, cfg.locale)).pages
+                .folderContent.itemsUnderFolder({
+                  count: allPagesInFolder.length,
+                })}
             </p>
           )}
           <div>

@@ -1,4 +1,5 @@
 import { QuartzPluginData } from "../plugins/vfile"
+import { ValidLocale } from "../i18n"
 import { FullSlug } from "./path"
 
 export type SiteLang = "ko" | "en"
@@ -15,6 +16,14 @@ export function currentLang(slug: FullSlug): SiteLang | undefined {
   if (slug.startsWith("ko/") || slug === "ko") return "ko"
   if (slug.startsWith("en/") || slug === "en") return "en"
   return undefined
+}
+
+// quartz.config.ts pins cfg.locale to "ko-KR" site-wide, so built-in Quartz components
+// (Search, Explorer, ...) that read i18n(cfg.locale) show Korean strings on /en/ pages too.
+// Components already computing the page's SiteLang (e.g. Explorer's tree filter) can pass it
+// here to get the matching built-in translation instead.
+export function pageLocale(lang: SiteLang | undefined, siteLocale: ValidLocale): ValidLocale {
+  return lang === "en" ? "en-US" : siteLocale
 }
 
 // Returns the matching page in the other language, or undefined when no genuine counterpart

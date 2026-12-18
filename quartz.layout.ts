@@ -27,6 +27,13 @@ export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
   afterBody: [
+    Component.ConditionalRender({
+      // Compact tag bar: only the main landing pages get it, not every article's
+      // sidebar - keeps it a "browse by topic" entry point rather than clutter
+      // repeated on every page.
+      component: Component.SidebarTags({ limit: 12 }),
+      condition: (page) => isHomePage(page.fileData.slug ?? ""),
+    }),
     Component.PageNavigation(),
     Component.ConditionalRender({
       component: Component.RecentNotes({
@@ -76,21 +83,8 @@ export const defaultContentPageLayout: PageLayout = {
     Component.MobileOnly(Component.TableOfContents({ layout: "legacy", defaultOpen: false })),
   ],
   left: [
-    Component.PageTitle(),
-    Component.SecurityIssuesLink(),
-    Component.CvePocLink(),
     Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.ReaderMode() },
-      ],
-    }),
     Component.Explorer({ sortFn: explorerSortFn }),
-    Component.SidebarTags(),
   ],
   right: [
     Component.DesktopOnly(Component.TableOfContents()),
@@ -126,20 +120,8 @@ export const defaultListPageLayout: PageLayout = {
     }),
   ],
   left: [
-    Component.PageTitle(),
-    Component.SecurityIssuesLink(),
-    Component.CvePocLink(),
     Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-      ],
-    }),
     Component.Explorer({ sortFn: explorerSortFn }),
-    Component.SidebarTags(),
   ],
   right: [],
 }

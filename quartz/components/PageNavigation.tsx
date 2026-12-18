@@ -9,8 +9,20 @@ const PageNavigation: QuartzComponent = ({ fileData, allFiles }: QuartzComponent
   const navLabel = lang === "en" ? "Post navigation" : "글 탐색"
   const previousLabel = lang === "en" ? "Previous post" : "이전 글"
   const nextLabel = lang === "en" ? "Next post" : "다음 글"
+  // A landing page (site root, /ko/, /en/) isn't a sequential "article", so it
+  // shouldn't offer a prev/next pair - checked against the raw slug rather than
+  // its simplified form, since simplifySlug only strips a trailing "index"
+  // segment, not the slash before it ("ko/index" -> "ko/", not "ko"), which a
+  // same-string comparison against "index" alone never actually caught.
+  if (
+    fileData.slug === "index" ||
+    fileData.slug === "ko/index" ||
+    fileData.slug === "en/index"
+  )
+    return null
+
   const currentSlug = fileData.slug ? simplifySlug(fileData.slug) : undefined
-  if (!currentSlug || currentSlug === "index") return null
+  if (!currentSlug) return null
 
   const pages = allFiles
     .filter((page) => page.slug && page.frontmatter?.title && page.slug !== "index")

@@ -38,10 +38,18 @@ const config: QuartzConfig = {
       // contrast too, but high chroma at high contrast is what read as
       // "colorful"; highlight dropped the colored tint for a neutral gray one
       // for the same reason. See THEME_PALETTES.md for the recomputed ratios.
+      // lightgray (chip/card/table/hr borders) was raised one notch darker/lighter
+      // from its original #e3e7ec/#1c2530 - at ~1.24:1 against the page background
+      // those borders fell far short of WCAG 1.4.11's non-text 3:1, so edges on
+      // chips and cards (SidebarTags, TagList, CvePocLink/SecurityIssuesLink) were
+      // nearly invisible. This only gets partway to 3:1 (~1.6:1): going further
+      // would darken it into a visible gray box around every table and callout
+      // sitewide. It's the improve-without-restyling-everything step the task
+      // asked for, not a full AA/AAA fix.
       colors: {
         lightMode: {
           light: "#ffffff",
-          lightgray: "#e3e7ec",
+          lightgray: "#c7cedb",
           gray: "#636b7d",
           darkgray: "#475065",
           dark: "#1b2330",
@@ -52,7 +60,7 @@ const config: QuartzConfig = {
         },
         darkMode: {
           light: "#0b0f14",
-          lightgray: "#1c2530",
+          lightgray: "#2a3747",
           gray: "#7e8fa3",
           darkgray: "#aab4c0",
           dark: "#e6edf3",

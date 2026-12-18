@@ -35,7 +35,22 @@ title: SshCurity
   // would be shipped to the browser as `&quot;` and fail as a syntax error. Single
   // quotes round-trip untouched. Upgrade path: a patch to hast-util-to-jsx-runtime
   // or preact-render-to-string, out of scope for a content fix.
-  if (!location.search.includes('nolang')) {
-    location.replace('ko/')
-  }
+  //
+  // Wait for the SPA router's 'nav' event instead of running at parse time: Quartz
+  // (enableSPA) morphs this page's content into the DOM on a client-side link click
+  // (e.g. the Home breadcrumb from /ko/OSCP/<post>) without updating the address bar
+  // first, so a relative location.replace('ko/') run immediately would resolve
+  // against the PREVIOUS page's URL (-> /ko/OSCP/ko/, a 404). 'nav' only fires after
+  // history.pushState, by which point location is correct for both a real full page
+  // load and an SPA transition - every other interactive component script in this
+  // codebase (e.g. mermaid.inline.ts) relies on the same event for the same reason.
+  // One-shot: this page's own script node is discarded on the next navigation away,
+  // but the listener closure is not, so it must remove itself or it would keep
+  // reacting to unrelated future page changes.
+  document.addEventListener('nav', function onNav() {
+    document.removeEventListener('nav', onNav)
+    if (!location.search.includes('nolang')) {
+      location.replace('ko/')
+    }
+  })
 </script>

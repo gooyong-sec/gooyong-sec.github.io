@@ -1100,3 +1100,16 @@ D20261217-getsmart-cloud-key-breach|TA0009|T1213|확인|겟스마트 공지 확�
 D20261217-smilegate-internal-breach|TA0009|T1213|확인|스마일게이트 안내문 확인: 내부 시스템 비인가 접근 후 일부 이용자의 이메일 주소·회원번호 조회·유출
 D20261217-menuit-hyosungfms-cascade|TA0001|T1199|확인|메뉴잇 공지 확인: 결제 위탁사 효성에프엠에스 침해사고가 고객사 테이블오더 서비스(메뉴잇)의 고객정보 유출로 연쇄 확산
 D20261217-menuit-hyosungfms-cascade|TA0009|T1213|확인|메뉴잇 공지 확인: 위탁사 시스템에서 자동이체·정기결제 고객 성명·전화번호·일부 이메일/주소·마스킹 계좌/카드번호 유출
+D20261218-barracuda-esg-cve-151754|TA0001|T1190|확인|CISA KEV·MITRE CVE 확인: Barracuda Email Security Gateway(ESG) 메일 로그 처리 웹 엔드포인트 OS 명령 주입 취약점(CVE-2026-151754, CVSS 4.0 9.2) 야생 악용
+D20261218-pingam-drupal-kev-1217|TA0001|T1190|확인|CISA KEV·MITRE CVE 확인: Ping Identity PingAM 셀프서비스 가입 권한 상승(CVE-2026-133146) 및 Drupal Core 권한 검증 누락(CVE-2026-154269) 야생 악용
+D20261218-us-doj-nemesiis-artex|TA0001|T1190|추정|미 법무부 침해 인정·보안 연구진 보도 기준: AWS GovCloud 내 폐기 예정 구형 긴급통신 시스템의 NemesIIS(CVE-2026-142748) 취약점 악용 정황(법무부 공식 발표에서 세부 취약점 미특정)
+D20261218-us-doj-nemesiis-artex|TA0009|T1213|추정|미 법무부 침해 인정·Gambit Security 분석 보도 기준: 긴급통신 시스템 데이터베이스 접근 및 직원 연락처·문자 통신 관련 파일 복사 정황
+D20261218-randreaper-uefi-wiper|TA0003|T1542|확인|ESET 기술 보고서 확인: 운영체제 시작 전 UEFI 부팅 단계에서 실행되는 Rust 기반 와이퍼(RandReaper) 배포
+D20261218-randreaper-uefi-wiper|TA0005|T1036|확인|ESET 기술 보고서 확인: 데이터 파괴 실행 중 정상 Windows 디스크 검사 도구(CHKDSK) 화면으로 위장
+D20261218-randreaper-uefi-wiper|TA0040|T1485|확인|ESET 기술 보고서 확인: 내부 저장장치와 연결된 이동식 저장장치 데이터를 무작위 데이터로 덮어써 파괴
+D20261218-woori-sc-bank-breach|TA0009|T1213|확인|은행 발표·보도 확인: 우리은행 외부 제휴신청 시스템(1만 4,175건)과 SC제일은행 인터넷뱅킹 부가서비스(고객 236명)에서 개인·신용정보 조회·유출
+D20261218-mobirix-key-breach|TA0009|T1213|확인|모비릭스 안내문 확인: 내부 시스템 무단 접근으로 임직원 이름·회사 이메일·게임 이용자 식별값 유출
+D20261218-mobirix-key-breach|TA0006|T1552|추정|모비릭스 안내문 기준: 사고 과정에서 접근 키 유출 확인(저장·탈취 방식 미공개로 추정 매핑)
+D20261218-viewus-cp-admin-breach|TA0009|T1213|확인|뷰어스 사과문 확인: CP 관리자 시스템 36분 불법 접근으로 파트너사 관리자 이메일·회원번호·권한·로그인 만료 시각·소속 채널 정보 조회·유출
+D20261218-myfeed-auto-scraping-ato|TA0001|T1078|확인|에임비랩 안내문 확인: 해외 자동화 공격 도구를 이용한 비정상 접근 과정에서 일부 이용자 계정에 무단 로그인
+D20261218-myfeed-auto-scraping-ato|TA0009|T1213|확인|에임비랩 안내문 확인: 약 2시간 45분간 조회 기능을 악용해 정식 회원·사전등록자 개인정보 5개 항목 조회·유출

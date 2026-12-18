@@ -13,7 +13,7 @@ Drafts are written with AI assistance, then cross-checked against official docum
 
 ## Contact
 
-- GitHub: [gooyong-sec](https://github.com/gooyong-sec)
+- GitHub: [sshcurity](https://github.com/sshcurity)
 
 ## Advertising
 

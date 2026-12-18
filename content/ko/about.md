@@ -13,7 +13,7 @@ description: "SshCurity 소개 — 운영자, 글쓰기 방식, 연락 방법"
 
 ## 연락
 
-- GitHub: [gooyong-sec](https://github.com/gooyong-sec)
+- GitHub: [sshcurity](https://github.com/sshcurity)
 
 ## 광고 및 제휴
 

@@ -4,6 +4,17 @@
   --topbar-height: 3.25rem;
 }
 
+@media all and ($mobile) {
+  :root {
+    // Nav drops to its own full-width row below the logo/actions row at this
+    // width (see .topbar-nav order below). This is only the first-paint
+    // fallback - topbar.inline.ts measures the actual rendered height and
+    // overwrites this on load/resize, so it stays correct even if the nav
+    // labels wrap differently than expected.
+    --topbar-height: 5.5rem;
+  }
+}
+
 .topbar {
   position: fixed;
   top: 0;
@@ -12,21 +23,16 @@
   z-index: 40;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.75rem;
+  row-gap: 0.4rem;
+  column-gap: 0.75rem;
   box-sizing: border-box;
-  height: var(--topbar-height);
+  min-height: var(--topbar-height);
   padding-inline: 1rem;
+  padding-block: 0.5rem;
   background-color: var(--light);
   border-bottom: 1px solid var(--lightgray);
-}
-
-.topbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  min-width: 0;
-  flex: 1 1 auto;
 }
 
 .topbar-logo {
@@ -46,14 +52,15 @@
   color: var(--secondary);
 }
 
-// Keeps the bar a single fixed-height row at every breakpoint (the page-offset
-// math below assumes one height) - on narrow screens the nav scrolls
-// horizontally instead of wrapping to a second line.
+// Fills the space between the logo and the actions cluster on desktop/tablet.
+// On mobile there isn't room for three nav links plus the action icons on one
+// line, so the nav wraps onto its own full-width row instead (order below).
 .topbar-nav {
   display: flex;
   align-items: center;
   gap: 1.1rem;
   min-width: 0;
+  flex: 1 1 auto;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -83,13 +90,46 @@
   flex-shrink: 0;
 }
 
-// The search button's label text is the button's only accessible name; keep
-// it in the DOM (and in the a11y tree) even once hidden visually on mobile.
+// Bump hit areas to the ~24px minimum recommended touch target size; these
+// components are only used here, so scope the size bump to the topbar
+// rather than widening them everywhere they could theoretically appear.
+.topbar .readermode {
+  width: 24px;
+}
+
+.topbar .lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  box-sizing: border-box;
+}
+
 @media all and ($mobile) {
+  .topbar-logo {
+    order: 1;
+  }
+
+  .topbar-actions {
+    order: 2;
+  }
+
+  .topbar-nav {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: space-between;
+    overflow-x: visible;
+    gap: 0.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--lightgray);
+  }
+
   .topbar-nav-link {
     font-size: 0.82rem;
   }
 
+  // The search button's label text is the button's only accessible name;
+  // keep it in the DOM (and in the a11y tree) even once hidden visually.
   .topbar .search {
     max-width: none;
   }
@@ -113,16 +153,10 @@
 }
 
 // Push the whole page down below the fixed bar, and keep the sticky
-// sidebars (desktop/tablet) from tucking in behind it.
+// sidebars (desktop/tablet) from tucking in behind it - see base.scss's
+// `.sidebar { top: var(--topbar-height) }`.
 body {
   padding-top: var(--topbar-height);
-}
-
-@media all and (min-width: 801px) {
-  .page > #quartz-body .sidebar {
-    top: var(--topbar-height);
-    height: calc(100vh - var(--topbar-height));
-  }
 }
 
 @media all and (max-width: 800px) {

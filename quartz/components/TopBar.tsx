@@ -7,6 +7,8 @@ import ReaderModeConstructor from "./ReaderMode"
 import { currentLang } from "../util/i18nRouting"
 import { concatenateResources } from "../util/resources"
 import styles from "./styles/topbar.scss"
+// @ts-ignore
+import topBarScript from "./scripts/topbar.inline"
 
 const LanguageSwitch = LanguageSwitchConstructor()
 const Darkmode = DarkmodeConstructor()
@@ -14,10 +16,11 @@ const Search = SearchConstructor()
 const ReaderMode = ReaderModeConstructor()
 
 // Fixed, full-width bar rendered outside the sidebar grid (see renderPage.tsx):
-// brand + nav links on the left, search/language/theme actions on the right,
-// all in a single row on every breakpoint (nav scrolls horizontally instead of
-// wrapping to a second line, so it never needs the page-offset math below to
-// account for a variable topbar height).
+// logo + nav links + search/language/theme actions in a single row on desktop
+// and tablet. On mobile the nav drops to its own full-width second row (see
+// topbar.scss) since there isn't enough width for all three nav links plus
+// the action icons on one line; --topbar-height is bumped accordingly for
+// that breakpoint so the page-offset math below still lines up.
 const TopBar: QuartzComponent = (props: QuartzComponentProps) => {
   const { cfg, fileData } = props
   const baseDir = pathToRoot(fileData.slug!)
@@ -28,22 +31,20 @@ const TopBar: QuartzComponent = (props: QuartzComponentProps) => {
   const aboutLabel = lang === "en" ? "About" : "소개"
   return (
     <div class="topbar">
-      <div class="topbar-brand">
-        <a href={baseDir} class="topbar-logo">
-          {cfg.pageTitle}
+      <a href={baseDir} class="topbar-logo">
+        {cfg.pageTitle}
+      </a>
+      <nav class="topbar-nav">
+        <a href="/security-issues/" data-router-ignore class="topbar-nav-link">
+          {securityIssuesLabel}
         </a>
-        <nav class="topbar-nav">
-          <a href="/security-issues/" data-router-ignore class="topbar-nav-link">
-            {securityIssuesLabel}
-          </a>
-          <a href="/CVE-PoC/" data-router-ignore class="topbar-nav-link">
-            {cvePocLabel}
-          </a>
-          <a href={`/${navLangPrefix}/about`} class="topbar-nav-link">
-            {aboutLabel}
-          </a>
-        </nav>
-      </div>
+        <a href="/CVE-PoC/" data-router-ignore class="topbar-nav-link">
+          {cvePocLabel}
+        </a>
+        <a href={`/${navLangPrefix}/about`} class="topbar-nav-link">
+          {aboutLabel}
+        </a>
+      </nav>
       <div class="topbar-actions">
         <Search {...props} />
         <ReaderMode {...props} />
@@ -58,6 +59,6 @@ TopBar.css = [styles, LanguageSwitch.css, Darkmode.css, Search.css, ReaderMode.c
   Boolean,
 ) as string[]
 TopBar.beforeDOMLoaded = concatenateResources(Darkmode.beforeDOMLoaded, ReaderMode.beforeDOMLoaded)
-TopBar.afterDOMLoaded = Search.afterDOMLoaded
+TopBar.afterDOMLoaded = concatenateResources(Search.afterDOMLoaded, topBarScript)
 
 export default (() => TopBar) satisfies QuartzComponentConstructor

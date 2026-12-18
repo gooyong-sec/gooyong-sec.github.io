@@ -196,12 +196,22 @@ pre {
 // Tall diagrams (e.g. a flowchart whose nested subgraphs stack top-to-bottom
 // despite requesting a horizontal direction) would otherwise force a long scroll
 // before the reader reaches the rest of the article - cap the inline view's
-// height and let it shrink proportionally. Scoped to the inline view only: the
-// expand button's modal (.mermaid-content, not code.mermaid) still shows the
-// diagram at full size.
-code.mermaid svg {
+// height. The cap goes on the *container*, not the svg: constraining the svg's
+// own height (with width:auto) makes the browser shrink width to match via the
+// intrinsic aspect ratio, which crushes text on very tall/narrow diagrams (a
+// 352x1995 diagram capped to 520px tall ends up ~92px wide, text ~3px). Instead
+// the svg keeps its natural size (only shrinking if wider than the column) and
+// the container scrolls vertically, so text stays fully legible; the expand
+// button's modal (.mermaid-content, not code.mermaid) still shows the diagram
+// at full size with pan/zoom.
+code.mermaid {
   display: block;
   max-height: 520px;
+  overflow-y: auto;
+}
+
+code.mermaid svg {
+  display: block;
   width: auto;
   max-width: 100%;
   margin-inline: auto;
